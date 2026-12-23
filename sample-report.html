@@ -203,6 +203,34 @@ section a[data-goto]:hover,.whatif-note a:hover{text-decoration-color:currentCol
   .sheet{padding:28px 18px 60px}
   .counts{grid-template-columns:1fr}
   .masthead{flex-direction:column}
+  .js .toolbar{margin:0 -18px;padding:10px 18px}
+  /* tables become stacked cards so nothing runs off the screen */
+  #chase thead,#register thead{display:none}
+  #chase,#register,#chase tbody,#register tbody{display:block}
+  #chase tr,#register tr.worker{display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:4px 12px;padding:14px 16px;border-bottom:1px solid var(--rule)}
+  #chase td,#register tr.worker td{display:block;padding:0;border:0;min-width:0}
+  #chase td:nth-child(1){grid-column:2;grid-row:1;justify-self:end}
+  #chase td:nth-child(2){grid-column:1;grid-row:1;font-weight:600}
+  #chase td:nth-child(3){grid-column:1/-1;grid-row:2}
+  #chase td:nth-child(4){grid-column:2;grid-row:3;text-align:right}
+  #chase td:nth-child(4)::before{content:"Difficulty ";font-family:var(--sans,inherit)}
+  #chase td:nth-child(5){grid-column:1;grid-row:3;font-size:13px}
+  #register tr.worker td:nth-child(2){grid-column:1;grid-row:1;font-weight:600}
+  #register tr.worker td:nth-child(4){grid-column:2;grid-row:1;justify-self:end}
+  #register tr.worker td:nth-child(3){grid-column:1;grid-row:2}
+  #register tr.worker td:nth-child(1){grid-column:2;grid-row:2;text-align:right}
+  #register tr.worker td:nth-child(5){grid-column:1/-1;grid-row:3;font-size:13px}
+  #register tr.file.open{display:block}
+  #register tr.file>td{display:block;padding:4px 16px 14px}
+  .filelist,.filelist tbody{display:block}
+  .filelist tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;
+    padding:10px 0;border-bottom:1px solid var(--rule)}
+  .filelist tr:last-child{border-bottom:0}
+  .filelist td{display:block;padding:0;border:0;width:auto!important;white-space:normal!important}
+  .filelist td:nth-child(1){grid-column:2;grid-row:1;justify-self:end}
+  .filelist td:nth-child(2){grid-column:1;grid-row:1}
+  .filelist td:nth-child(3),.filelist td:nth-child(4){grid-column:1/-1}
 }
 </style></head><body><div class='sheet'>
 <div class='masthead'><div>
