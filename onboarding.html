@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axis Labs · Compliance onboarding</title>
+<script>
+(function(){var t;try{t=localStorage.getItem('axis-theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<style>
+  :root {
+    --ink: #1B2330;
+    --muted: #5D6B7A;
+    --line: #D9DEE4;
+    --paper: #F7F6F2;
+    --card: #FFFFFF;
+    --navy: #1F2A44;
+    --red: #A3302B;
+    --red-bg: #F6E6E4;
+    --amber: #9A6A12;
+    --green: #2E5E46;
+    --green-bg: #E8F0EA;
+    --focus: #3B6FD8;
+    --field: #FFFFFF;
+    --field-line: #C5CCD4;
+    --soft: #EEF1F6;
+    --row-line: #ECEFF2;
+    --bar: rgba(255,255,255,.96);
+    --on-navy: #FFFFFF;
+    --primary: var(--navy);
+    --done-line: #B9CFC0;
+    --amber-bg: #FBF4E6;
+    --amber-line: #E2C78F;
+    color-scheme: light;
+  }
+  /* Dark theme: warm charcoal, softened accents. */
+  [data-theme=dark] {
+    --ink: #E6E3DA;
+    --muted: #9AA3AD;
+    --line: #2E333B;
+    --paper: #15181D;
+    --card: #1D2127;
+    --navy: #9DB4E8;
+    --red: #F08A80;
+    --red-bg: #3A2224;
+    --amber: #E2B25C;
+    --green: #7CC79E;
+    --green-bg: #1C3328;
+    --focus: #7FA6F0;
+    --field: #252A31;
+    --field-line: #454C56;
+    --soft: #27303F;
+    --row-line: #2A2F36;
+    --bar: rgba(21,24,29,.94);
+    --on-navy: #15181D;
+    --primary: #9DB4E8;
+    --done-line: #2F5A43;
+    --amber-bg: #372E1C;
+    --amber-line: #6B5426;
+    color-scheme: dark;
+  }
+  html, body { transition: background-color .2s, color .2s; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 120px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+    border-bottom: 2px solid var(--navy); padding-bottom: 18px; margin-bottom: 28px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0; }
+  .stamp { font: 12px/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: var(--navy);
+    border: 1px solid var(--navy); padding: 8px 12px; white-space: nowrap; letter-spacing: .04em; }
+  .intro { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--navy);
+    padding: 16px 20px; margin-bottom: 28px; }
+  .intro p { margin: 0 0 8px; } .intro p:last-child { margin: 0; }
+  .intro ul { margin: 6px 0 8px 18px; padding: 0; }
+
+  nav.steps { position: sticky; top: 0; z-index: 5; background: var(--paper);
+    display: flex; gap: 6px; padding: 12px 0; margin-bottom: 8px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav.steps button { flex: 1 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    font: 600 12px/1 inherit; font-family: inherit; letter-spacing: .06em; text-transform: uppercase;
+    padding: 10px 12px; cursor: pointer; border-radius: 2px; }
+  nav.steps button.done { color: var(--green); border-color: var(--done-line); }
+  nav.steps button.active { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+
+  section.step { display: none; }
+  section.step.active { display: block; animation: fade .2s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 28px 0 4px; }
+  .lead { font-size: 20px; margin: 0 0 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); padding: 22px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+  .full { grid-column: 1 / -1; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } header { flex-direction: column; } }
+
+  label.f { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .req::after { content: " *"; color: var(--red); }
+  .hint { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea {
+    width: 100%; font: inherit; color: inherit; background: var(--field); border: 1px solid var(--field-line);
+    padding: 10px 12px; border-radius: 2px; }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .invalid input, .invalid select, .invalid textarea, .invalid .choices { border-color: var(--red); }
+  .err { display: none; color: var(--red); font-size: 13px; margin-top: 4px; }
+  .invalid .err { display: block; }
+
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choices.cols3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 640px) { .choices, .choices.cols3 { grid-template-columns: 1fr; } }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; }
+  .choice span { display: block; border: 1px solid var(--field-line); background: var(--field); padding: 12px 14px; cursor: pointer;
+    border-radius: 2px; transition: border-color .15s, background .15s; }
+  .choice span small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .choice input:checked + span { border-color: var(--navy); background: var(--soft); box-shadow: inset 3px 0 0 var(--navy); }
+  .choice input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+  table.rules { width: 100%; border-collapse: collapse; }
+  table.rules th { text-align: left; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    padding: 0 10px 8px 0; border-bottom: 1px solid var(--line); }
+  table.rules td { padding: 14px 10px 14px 0; border-bottom: 1px solid var(--row-line); vertical-align: top; }
+  table.rules td:last-child { width: 250px; }
+  table.rules .doc { font-weight: 600; }
+  table.rules .why { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .custom { margin-top: 6px; display: none; } .custom.on { display: block; }
+
+  .notice { background: var(--green-bg); border-left: 4px solid var(--green); padding: 12px 16px; margin: 0 0 16px; font-size: 14px; }
+  .warn { background: var(--red-bg); border-left: 4px solid var(--red); padding: 12px 16px; margin: 0 0 16px; font-size: 14px; display: none; }
+  .warn.on { display: block; }
+  .check { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+  .check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+
+  .review dl { display: grid; grid-template-columns: 220px 1fr; gap: 8px 16px; margin: 0; }
+  .review dt { color: var(--muted); font-size: 13px; }
+  .review dd { margin: 0; }
+  .review h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px;
+    display: flex; justify-content: space-between; }
+  .review h3 button { font: 600 12px inherit; font-family: inherit; text-transform: none; letter-spacing: 0;
+    background: none; border: 0; color: var(--focus); cursor: pointer; padding: 0; }
+  .tag { display: inline-block; font: 600 11px/1 ui-monospace, Menlo, monospace; padding: 4px 6px; border: 1px solid; margin-left: 6px; }
+  .tag.changed { color: var(--amber); border-color: var(--amber-line); background: var(--amber-bg); }
+  @media (max-width: 640px) { .review dl { grid-template-columns: 1fr; } }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bar);
+    border-top: 1px solid var(--line); backdrop-filter: blur(6px); z-index: 10; }
+  .bar .in { max-width: 860px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 12px; }
+  .bar .saved { color: var(--muted); font-size: 13px; margin-right: auto; }
+  .btn { font: 600 14px inherit; font-family: inherit; padding: 11px 18px; border-radius: 2px; cursor: pointer;
+    border: 1px solid var(--navy); background: var(--field); color: var(--navy); }
+  .btn.primary { background: var(--navy); color: var(--on-navy); }
+  .btn.go { background: var(--green); border-color: var(--green); color: var(--on-navy); }
+  .btn[hidden] { display: none; }
+
+  .theme { font: 600 12.5px inherit; font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 11px; border: 1px solid var(--field-line); background: var(--field); color: var(--ink);
+    border-radius: 2px; cursor: pointer; margin-top: 10px; }
+  .theme svg { width: 14px; height: 14px; }
+  .done-panel { display: none; text-align: left; }
+  .done-panel.on { display: block; }
+  .done-panel ol { padding-left: 20px; } .done-panel li { margin: 6px 0; }
+  code { font: 13px ui-monospace, Menlo, monospace; background: var(--soft); padding: 1px 5px; }
+  footer { color: var(--muted); font-size: 12.5px; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+  @media print {
+    :root, [data-theme=dark] { --ink:#1B2330; --muted:#5D6B7A; --line:#D9DEE4; --card:#fff; --paper:#fff; --navy:#1F2A44; --soft:#EEF1F6; --field:#fff; color-scheme: light; }
+    .theme { display: none !important; }
+    nav.steps, .bar, .intro, footer { display: none !important; }
+    section.step { display: none !important; }
+    section.step[data-step="review"] { display: block !important; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Compliance onboarding</h1>
+      <p class="sub">Tell us how your agency works so your weekly compliance report is set up correctly.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end">
+      <div class="stamp">AXIS LABS<br>FORM V1 · ~10 MINUTES</div>
+      <button class="theme" type="button" id="theme" aria-label="Switch colour theme"></button>
+    </div>
+  </header>
+
+  <div class="intro">
+    <p><strong>What this is for.</strong> We use your answers to set up your compliance board: which checks apply to your workers, how often you re-check them, and who signs off messages before they go out.</p>
+    <p><strong>What we don't ask for here.</strong> No worker names, no DBS details, no documents. Worker data comes later, separately, once a data processing agreement is in place.</p>
+    <p><strong>Your answers stay on this computer</strong> until you choose to send them. They're saved as you type, so you can close this page and come back.</p>
+  </div>
+
+  <nav class="steps" id="steps" aria-label="Form sections"></nav>
+
+  <form id="form" novalidate autocomplete="on">
+
+    <!-- 1. Agency -->
+    <section class="step" data-step="agency" data-title="Your agency">
+      <h2>Step 1 of 5</h2>
+      <p class="lead">About your agency</p>
+      <div class="card grid">
+        <div class="full field">
+          <label class="f req" for="agency_name">Agency name</label>
+          <input id="agency_name" name="agency.name" type="text" required autocomplete="organization">
+          <div class="err">Please enter your agency's name.</div>
+        </div>
+        <div class="field">
+          <label class="f" for="trading_name">Trading name <span class="hint">If different from the above</span></label>
+          <input id="trading_name" name="agency.trading_name" type="text">
+        </div>
+        <div class="field">
+          <label class="f" for="company_number">Companies House number <span class="hint">Optional</span></label>
+          <input id="company_number" name="agency.company_number" type="text" inputmode="numeric">
+        </div>
+        <div class="full field">
+          <label class="f" for="address">Office address</label>
+          <textarea id="address" name="agency.address" rows="3" autocomplete="street-address" style="min-height:72px"></textarea>
+        </div>
+      </div>
+
+      <h2>Sector</h2>
+      <div class="card field" id="sector_field">
+        <label class="f req">Which sector do you mainly supply?</label>
+        <span class="hint" style="margin-bottom:10px">This decides which checks apply. If you do both, choose the bigger one and tell us in the notes at the end.</span>
+        <div class="choices" style="margin-top:10px">
+          <label class="choice"><input type="radio" name="sector" value="care" required>
+            <span>Health &amp; social care<small>Care homes, home care, NHS, nursing</small></span></label>
+          <label class="choice"><input type="radio" name="sector" value="education">
+            <span>Education<small>Schools, academies, nurseries, early years</small></span></label>
+        </div>
+        <div class="err">Please choose a sector.</div>
+      </div>
+    </section>
+
+    <!-- 2. People -->
+    <section class="step" data-step="people" data-title="Contacts">
+      <h2>Step 2 of 5</h2>
+      <p class="lead">Who we'll be working with</p>
+      <div class="card grid">
+        <div class="full"><strong>Main contact</strong> <span class="hint">The person who receives the weekly report</span></div>
+        <div class="field">
+          <label class="f req" for="main_name">Name</label>
+          <input id="main_name" name="contacts.main_name" type="text" required autocomplete="name">
+          <div class="err">Please enter a name.</div>
+        </div>
+        <div class="field">
+          <label class="f" for="main_role">Job title</label>
+          <input id="main_role" name="contacts.main_role" type="text" autocomplete="organization-title">
+        </div>
+        <div class="field">
+          <label class="f req" for="main_email">Email</label>
+          <input id="main_email" name="contacts.main_email" type="email" required autocomplete="email">
+          <div class="err">Please enter a valid email address.</div>
+        </div>
+        <div class="field">
+          <label class="f" for="main_phone">Phone</label>
+          <input id="main_phone" name="contacts.main_phone" type="tel" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="card grid">
+        <div class="full"><strong>Compliance lead</strong> <span class="hint">Leave blank if it's the same person</span></div>
+        <div class="field">
+          <label class="f" for="comp_name">Name</label>
+          <input id="comp_name" name="contacts.compliance_name" type="text">
+        </div>
+        <div class="field">
+          <label class="f" for="comp_email">Email</label>
+          <input id="comp_email" name="contacts.compliance_email" type="email">
+          <div class="err">Please enter a valid email address.</div>
+        </div>
+      </div>
+
+      <div class="card grid">
+        <div class="full"><strong>Who approves messages to workers?</strong>
+          <span class="hint">Nothing is ever sent to one of your workers until this person has said yes.</span></div>
+        <div class="field">
+          <label class="f req" for="appr_name">Name</label>
+          <input id="appr_name" name="approver.name" type="text" required>
+          <div class="err">Please enter who approves messages.</div>
+        </div>
+        <div class="field">
+          <label class="f req" for="appr_email">Email</label>
+          <input id="appr_email" name="approver.email" type="email" required>
+          <div class="err">Please enter a valid email address.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Workforce -->
+    <section class="step" data-step="workforce" data-title="Your workers">
+      <h2>Step 3 of 5</h2>
+      <p class="lead">Your workers</p>
+
+      <div class="card field" id="roles_field">
+        <label class="f req">Which roles do you place?</label>
+        <span class="hint">Tick all that apply.</span>
+        <div class="choices" id="roles_box" style="margin-top:10px"></div>
+        <div class="err">Please tick at least one role.</div>
+      </div>
+
+      <div class="card grid">
+        <div class="field">
+          <label class="f req" for="worker_count">Roughly how many active workers?</label>
+          <select id="worker_count" name="workforce.active_workers" required>
+            <option value="">Choose…</option>
+            <option>Under 25</option><option>25–50</option><option>50–100</option>
+            <option>100–250</option><option>250–500</option><option>500+</option>
+          </select>
+          <div class="err">Please choose a range.</div>
+        </div>
+        <div class="field">
+          <label class="f req" for="current_system">Where do you track compliance today?</label>
+          <select id="current_system" name="workforce.current_system" required>
+            <option value="">Choose…</option>
+            <option>Spreadsheets</option><option>Bullhorn</option><option>Access / Access Screening</option>
+            <option>Eploy</option><option>Mercury / Firefish</option><option>Paper files</option><option>Other</option>
+          </select>
+          <div class="err">Please choose one.</div>
+        </div>
+        <div class="full field">
+          <label class="f" for="day_rate">On average, roughly what do you earn per worker per day placed?
+            <span class="hint">Your margin, not the charge rate. Optional, and only used to show what unplaceable workers cost you. A rough number is fine.</span></label>
+          <div style="display:flex;align-items:center;gap:8px;max-width:220px">
+            <span>£</span><input id="day_rate" name="workforce.day_rate" type="number" min="0" max="2000" step="1" placeholder="e.g. 70">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Rules -->
+    <section class="step" data-step="rules" data-title="Your rules">
+      <h2>Step 4 of 5</h2>
+      <p class="lead">How often do you re-check things?</p>
+      <div class="notice">We've filled in the usual defaults. <strong>Only change the ones where your agency, or the clients you supply, do it differently.</strong> If you're not sure, leave the default.</div>
+      <div class="warn" id="no_sector">Choose your sector in step 1 first, so we can show the right checks.</div>
+      <div class="card" id="rules_card">
+        <table class="rules">
+          <thead><tr><th>Check</th><th>How often</th></tr></thead>
+          <tbody id="rules_body"></tbody>
+        </table>
+      </div>
+      <div class="card field">
+        <label class="f" for="rules_notes">Anything else that's different about your rules?
+          <span class="hint">e.g. "One NHS trust we supply wants annual DBS, everyone else three-yearly."</span></label>
+        <textarea id="rules_notes" name="rules_notes"></textarea>
+      </div>
+    </section>
+
+    <!-- 5. Review -->
+    <section class="step review" data-step="review" data-title="Review &amp; send">
+      <h2>Step 5 of 5</h2>
+      <p class="lead">Check your answers</p>
+      <div id="review_body"></div>
+
+      <div class="card">
+        <h3>Before you send</h3>
+        <label class="check field" id="ack1_field"><input type="checkbox" name="agreements.no_worker_data" required>
+          <span>I understand this form doesn't include any worker data, and that worker data will only be shared after we've both signed a data processing agreement.</span></label>
+        <label class="check field" id="ack2_field"><input type="checkbox" name="agreements.approval_rule" required>
+          <span>I understand that Axis Labs will never contact our workers without approval from the person named above.</span></label>
+        <div class="err" id="ack_err" style="display:none">Please tick both boxes to continue.</div>
+      </div>
+
+      <div class="card done-panel" id="done_panel">
+        <h3>Nearly done</h3>
+        <ol>
+          <li>Your answers have been saved as <code id="done_file">file.json</code> in your Downloads folder.</li>
+          <li>Email that file to <strong>founder@axislabs.uk</strong>.</li>
+          <li>We'll confirm your setup and send over the data processing agreement and the worker import templates.</li>
+        </ol>
+        <p style="margin:0;color:var(--muted);font-size:13px">Want a copy for your records? Use <em>Print / save as PDF</em> below.</p>
+      </div>
+    </section>
+
+  </form>
+
+  <footer>Axis Labs · compliance file management for health, social care and education staffing ·
+    This form doesn't send anything anywhere. Your answers stay in this browser until you download and email them.</footer>
+</div>
+
+<div class="bar"><div class="in">
+  <span class="saved" id="saved">Your answers are saved as you type.</span>
+  <button class="btn" type="button" id="back">Back</button>
+  <button class="btn" type="button" id="print" hidden>Print / save as PDF</button>
+  <button class="btn primary" type="button" id="next">Next</button>
+  <button class="btn go" type="button" id="finish" hidden>Download my answers</button>
+</div></div>
+
+<script>
+(() => {
+  "use strict";
+  const FORM_VERSION = 1;
+  const STORE_KEY = "axis-onboarding-v1";
+
+  // Roles must match role codes in axis_compliance/rules.py
+  const ROLES = {
+    care: [
+      ["hsc_care_worker", "Care worker"],
+      ["hsc_senior_care_worker", "Senior care worker"],
+      ["hsc_support_worker", "Support worker"],
+      ["hsc_registered_nurse", "Registered nurse"],
+      ["hsc_ahp", "Allied health professional", "Physio, OT, radiographer, etc."],
+    ],
+    education: [
+      ["edu_teacher", "Teacher"],
+      ["edu_teaching_assistant", "Teaching assistant"],
+      ["edu_cover_supervisor", "Cover supervisor"],
+      ["edu_early_years", "Early years practitioner"],
+    ],
+  };
+
+  // Re-check periods. doc_id and default_months must match the requirements matrix.
+  const RULES = {
+    care: [
+      ["HSC-03", "Enhanced DBS check", "A DBS certificate never legally expires. How often do you or your clients require a new check?", 12, [12, 24, 36]],
+      ["HSC-10", "Mandatory training (Core Skills)", "Refresher period for core mandatory training.", 12, [12, 24, 36]],
+      ["HSC-11", "Safeguarding adults training", "Some clients want this yearly.", 36, [12, 24, 36]],
+      ["HSC-08", "Occupational health clearance", "How often fitness-to-work is re-confirmed.", 36, [12, 24, 36]],
+      ["HSC-04", "DBS Update Service subscription", "The subscription renews yearly. Shown for completeness.", 12, [12]],
+    ],
+    education: [
+      ["EDU-03", "Enhanced DBS check", "A DBS certificate never legally expires. How often do you or your schools require a new check?", 12, [12, 24, 36]],
+      ["EDU-10", "Safeguarding training and KCSIE acknowledgement", "KCSIE (Keeping Children Safe in Education) is updated every September.", 12, [12, 24]],
+      ["EDU-11", "Prevent duty training", "Training on spotting radicalisation.", 24, [12, 24, 36]],
+      ["EDU-04", "Prohibition from teaching check", "How often the teacher status check is re-run.", 12, [6, 12, 24]],
+      ["EDU-12", "Childcare disqualification declaration", "For early years and under-8s settings.", 12, [12, 24]],
+    ],
+  };
+
+  const form = document.getElementById("form");
+  const steps = [...document.querySelectorAll("section.step")];
+  const nav = document.getElementById("steps");
+  let current = 0;
+  const visited = new Set([0]);
+
+  // ---------- storage (best-effort; a local file may block it) ----------
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch { return null; } },
+    set(v) { try { localStorage.setItem(STORE_KEY, JSON.stringify(v)); return true; } catch { return false; } },
+  };
+
+  // ---------- navigation ----------
+  steps.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = `${i + 1}. ${s.dataset.title.replace("&amp;", "&")}`;
+    b.addEventListener("click", () => go(i));
+    nav.appendChild(b);
+  });
+
+  function go(i) {
+    if (i > current && !validateStep(current)) return;
+    current = Math.max(0, Math.min(i, steps.length - 1));
+    visited.add(current);
+    steps.forEach((s, j) => s.classList.toggle("active", j === current));
+    [...nav.children].forEach((b, j) => {
+      b.classList.toggle("active", j === current);
+      b.classList.toggle("done", j !== current && visited.has(j) && stepValid(j));
+      b.setAttribute("aria-current", j === current ? "step" : "false");
+    });
+    const last = current === steps.length - 1;
+    document.getElementById("back").hidden = current === 0;
+    document.getElementById("next").hidden = last;
+    document.getElementById("finish").hidden = !last;
+    document.getElementById("print").hidden = !last;
+    if (steps[current].dataset.step === "rules") renderRules();
+    if (last) renderReview();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("back").onclick = () => go(current - 1);
+  document.getElementById("next").onclick = () => go(current + 1);
+  document.getElementById("print").onclick = () => window.print();
+
+  // ---------- validation ----------
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function fieldProblems(section) {
+    const bad = [];
+    section.querySelectorAll(".field").forEach(f => {
+      let ok = true;
+      const inputs = f.querySelectorAll("input, select, textarea");
+      const radios = [...inputs].filter(x => x.type === "radio");
+      const boxes = [...inputs].filter(x => x.type === "checkbox" && x.name === "roles");
+      if (radios.length) ok = radios.some(r => r.checked) || !radios[0].required;
+      else if (boxes.length || f.id === "roles_field") ok = form.querySelectorAll('input[name="roles"]:checked').length > 0;
+      else inputs.forEach(x => {
+        const v = (x.value || "").trim();
+        if (x.type === "checkbox") { if (x.required && !x.checked) ok = false; return; }
+        if (x.required && !v) ok = false;
+        if (v && x.type === "email" && !EMAIL.test(v)) ok = false;
+      });
+      if (!ok) bad.push(f);
+    });
+    return bad;
+  }
+  function stepValid(i) { return fieldProblems(steps[i]).length === 0; }
+  function validateStep(i) {
+    const s = steps[i];
+    s.querySelectorAll(".field").forEach(f => f.classList.remove("invalid"));
+    const bad = fieldProblems(s);
+    bad.forEach(f => f.classList.add("invalid"));
+    if (bad.length) {
+      const first = bad[0].querySelector("input, select, textarea");
+      if (first) first.focus({ preventScroll: true });
+      bad[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    return bad.length === 0;
+  }
+  form.addEventListener("input", e => {
+    const f = e.target.closest(".field");
+    if (f && f.classList.contains("invalid") && fieldProblems(f.closest("section")).indexOf(f) === -1) f.classList.remove("invalid");
+  });
+
+  // ---------- sector-dependent parts ----------
+  const sector = () => (form.querySelector('input[name="sector"]:checked') || {}).value || "";
+
+  function renderRoles() {
+    const box = document.getElementById("roles_box");
+    const chosen = new Set([...form.querySelectorAll('input[name="roles"]:checked')].map(x => x.value));
+    const s = sector();
+    box.innerHTML = "";
+    if (!s) { box.innerHTML = '<p class="hint">Choose your sector in step 1 first.</p>'; return; }
+    ROLES[s].forEach(([code, label, note]) => {
+      const l = document.createElement("label");
+      l.className = "choice";
+      l.innerHTML = `<input type="checkbox" name="roles" value="${code}"><span>${label}${note ? `<small>${note}</small>` : ""}</span>`;
+      if (chosen.has(code)) l.querySelector("input").checked = true;
+      box.appendChild(l);
+    });
+  }
+
+  const ruleState = {}; // doc_id -> months (number)
+
+  function renderRules() {
+    const s = sector();
+    document.getElementById("no_sector").classList.toggle("on", !s);
+    document.getElementById("rules_card").style.display = s ? "" : "none";
+    if (!s) return;
+    const body = document.getElementById("rules_body");
+    body.innerHTML = "";
+    RULES[s].forEach(([doc, label, why, def, opts]) => {
+      const val = ruleState[doc] ?? def;
+      const isCustom = !opts.includes(val);
+      const tr = document.createElement("tr");
+      const optionHtml = opts.map(m =>
+        `<option value="${m}" ${!isCustom && m === val ? "selected" : ""}>${fmtMonths(m)}${m === def ? " (default)" : ""}</option>`
+      ).join("") + (opts.length > 1 ? `<option value="custom" ${isCustom ? "selected" : ""}>Something else…</option>` : "");
+      tr.innerHTML = `
+        <td><div class="doc">${label}</div><div class="why">${why}</div></td>
+        <td>
+          <select data-doc="${doc}" ${opts.length === 1 ? "disabled" : ""} aria-label="${label} re-check period">${optionHtml}</select>
+          <div class="custom ${isCustom ? "on" : ""}">
+            <span style="display:flex;align-items:center;gap:8px">
+              <input type="number" min="1" max="120" data-custom="${doc}" value="${isCustom ? val : ""}" placeholder="e.g. 18" aria-label="${label}, months between checks">
+              <span class="hint" style="margin:0">months</span></span>
+          </div>
+        </td>`;
+      body.appendChild(tr);
+    });
+    body.querySelectorAll("select[data-doc]").forEach(sel => sel.addEventListener("change", () => {
+      const doc = sel.dataset.doc;
+      const box = sel.nextElementSibling;
+      if (sel.value === "custom") { box.classList.add("on"); box.querySelector("input").focus(); }
+      else { box.classList.remove("on"); ruleState[doc] = Number(sel.value); save(); }
+    }));
+    body.querySelectorAll("input[data-custom]").forEach(inp => inp.addEventListener("input", () => {
+      const n = parseInt(inp.value, 10);
+      if (n > 0 && n <= 120) { ruleState[inp.dataset.custom] = n; save(); }
+    }));
+  }
+
+  function fmtMonths(m) {
+    if (m % 12 === 0) { const y = m / 12; return y === 1 ? "Every year" : `Every ${y} years`; }
+    return m === 1 ? "Every month" : `Every ${m} months`;
+  }
+
+  form.addEventListener("change", e => {
+    if (e.target.name === "sector") { renderRoles(); }
+  });
+
+  // ---------- collect / save / restore ----------
+  function setPath(obj, path, val) {
+    const parts = path.split(".");
+    let o = obj;
+    parts.slice(0, -1).forEach(p => { o[p] = o[p] || {}; o = o[p]; });
+    o[parts[parts.length - 1]] = val;
+  }
+
+  function collect() {
+    const out = { form_version: FORM_VERSION, submitted_at: new Date().toISOString() };
+    form.querySelectorAll("input[name], select[name], textarea[name]").forEach(x => {
+      if (x.name === "roles" || x.type === "radio") return;
+      if (x.type === "checkbox") { setPath(out, x.name, x.checked); return; }
+      let v = x.value.trim();
+      if (x.type === "number") v = v === "" ? null : Number(v);
+      setPath(out, x.name, v);
+    });
+    out.sector = sector();
+    out.roles = [...form.querySelectorAll('input[name="roles"]:checked')].map(x => x.value);
+    out.rules = {};
+    if (out.sector) RULES[out.sector].forEach(([doc, label, , def]) => {
+      const months = ruleState[doc] ?? def;
+      out.rules[doc] = { label, months, default_months: def, changed: months !== def };
+    });
+    return out;
+  }
+
+  let saveTimer;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const ok = store.set({ data: collect(), ruleState, step: current });
+      document.getElementById("saved").textContent = ok
+        ? `Saved ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`
+        : "Couldn't save in this browser. Finish in one go, or download at the end.";
+    }, 300);
+  }
+  form.addEventListener("input", save);
+  form.addEventListener("change", save);
+
+  function restore() {
+    const saved = store.get();
+    if (!saved || !saved.data) return;
+    const d = saved.data;
+    form.querySelectorAll("input[name], select[name], textarea[name]").forEach(x => {
+      if (x.name === "roles") return;
+      if (x.type === "radio") { x.checked = d[x.name] === x.value; return; }
+      const v = x.name.split(".").reduce((o, k) => (o == null ? undefined : o[k]), d);
+      if (v == null) return;
+      if (x.type === "checkbox") x.checked = !!v; else x.value = v;
+    });
+    Object.assign(ruleState, saved.ruleState || {});
+    renderRoles();
+    (d.roles || []).forEach(code => {
+      const b = form.querySelector(`input[name="roles"][value="${code}"]`);
+      if (b) b.checked = true;
+    });
+    document.getElementById("saved").textContent = "Welcome back. We've restored your answers.";
+  }
+
+  // ---------- review ----------
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function block(title, stepIdx, rows) {
+    const items = rows.filter(([, v]) => v !== undefined).map(([k, v]) =>
+      `<dt>${esc(k)}</dt><dd>${v === "" || v == null ? '<span style="color:var(--muted)">Not given</span>' : v}</dd>`).join("");
+    return `<div class="card"><h3>${title}<button type="button" data-goto="${stepIdx}">Edit</button></h3><dl>${items}</dl></div>`;
+  }
+  function renderReview() {
+    const d = collect();
+    const roleNames = d.sector ? d.roles.map(c => (ROLES[d.sector].find(r => r[0] === c) || [c, c])[1]) : [];
+    const html = [
+      block("Your agency", 0, [
+        ["Agency name", esc(d.agency.name)], ["Trading name", esc(d.agency.trading_name)],
+        ["Companies House no.", esc(d.agency.company_number)], ["Address", esc(d.agency.address).replace(/\n/g, "<br>")],
+        ["Sector", d.sector === "care" ? "Health &amp; social care" : d.sector === "education" ? "Education" : ""],
+      ]),
+      block("Contacts", 1, [
+        ["Main contact", esc([d.contacts.main_name, d.contacts.main_role].filter(Boolean).join(", "))],
+        ["Email / phone", esc([d.contacts.main_email, d.contacts.main_phone].filter(Boolean).join(" · "))],
+        ["Compliance lead", esc([d.contacts.compliance_name, d.contacts.compliance_email].filter(Boolean).join(" · ")) || "Same as main contact"],
+        ["Approves messages", esc([d.approver.name, d.approver.email].filter(Boolean).join(" · "))],
+      ]),
+      block("Your workers", 2, [
+        ["Roles placed", esc(roleNames.join(", "))], ["Active workers", esc(d.workforce.active_workers)],
+        ["Tracked in", esc(d.workforce.current_system)],
+        ["Margin per worker per day", d.workforce.day_rate != null ? `£${esc(d.workforce.day_rate)}` : ""],
+      ]),
+      block("Your rules", 3, [
+        ...Object.values(d.rules).map(r => [r.label, esc(fmtMonths(r.months)) + (r.changed ? '<span class="tag changed">CHANGED</span>' : "")]),
+        ["Other notes", esc(d.rules_notes).replace(/\n/g, "<br>")],
+      ]),
+    ].join("");
+    const rb = document.getElementById("review_body");
+    rb.innerHTML = html;
+    rb.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => go(Number(b.dataset.goto)));
+  }
+
+  // ---------- finish ----------
+  document.getElementById("finish").onclick = () => {
+    for (let i = 0; i < steps.length - 1; i++) {
+      if (!stepValid(i)) { go(i); validateStep(i); return; }
+    }
+    const acks = [...form.querySelectorAll('input[name^="agreements."]')];
+    const err = document.getElementById("ack_err");
+    if (!acks.every(a => a.checked)) { err.style.display = "block"; return; }
+    err.style.display = "none";
+
+    const d = collect();
+    const slug = (d.agency.name || "agency").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "agency";
+    const name = `${slug}-onboarding.json`;
+    const blob = new Blob([JSON.stringify(d, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+
+    document.getElementById("done_file").textContent = name;
+    const panel = document.getElementById("done_panel");
+    panel.classList.add("on");
+    panel.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  // ---------- light / dark ----------
+  const themeBtn = document.getElementById("theme");
+  const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  function paintTheme() {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeBtn.innerHTML = (dark ? SUN : MOON) + (dark ? "Light mode" : "Dark mode");
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("axis-theme", next); } catch {}
+    paintTheme();
+  });
+  paintTheme();
+
+  // ---------- start ----------
+  renderRoles();
+  restore();
+  go(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html><html lang='en-GB'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Compliance status — Sample Care Agency (made-up workers) — 23 December 2026</title>
+<script>(function(){var t;try{t=localStorage.getItem('axis-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<style>
+:root{
+  --ink:#1B2430; --muted:#5D6B7A; --paper:#F7F7F4; --card:#FFFFFF;
+  --rule:#DDDCD4; --rule-strong:#B9B8AD;
+  --stop:#A8322B; --stop-bg:#F6E9E7;
+  --watch:#9A6614; --watch-bg:#F8F0E0;
+  --clear:#2A6349; --clear-bg:#E7F0EA;
+  --stamp:#2A3F6B;
+  --field:#FFFFFF; --hover:#FBFBF8; --lane:#EFEEE8; --grid:#DDDCD4;
+  --area:#E7F0EA; --line:#2A6349; --money-ink:#6E241F; --flash:#FFF4CC;
+  --bar:rgba(247,247,244,.94); --on-ink:#FFFFFF; --shadow:rgba(27,36,48,.08);
+  color-scheme:light;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+/* Dark theme: warm charcoal, not pure black, with softened status colours. */
+[data-theme=dark]{
+  --ink:#E6E3DA; --muted:#9AA3AD; --paper:#15181D; --card:#1D2127;
+  --rule:#2E333B; --rule-strong:#454C56;
+  --stop:#F08A80; --stop-bg:#3A2224;
+  --watch:#E2B25C; --watch-bg:#372E1C;
+  --clear:#7CC79E; --clear-bg:#1C3328;
+  --stamp:#9DB4E8;
+  --field:#252A31; --hover:#232830; --lane:#262B32; --grid:#30363F;
+  --area:#1C3328; --line:#7CC79E; --money-ink:#F2C4BF; --flash:#4A4020;
+  --bar:rgba(21,24,29,.92); --on-ink:#15181D; --shadow:rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{transition:background-color .2s,color .2s}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.sheet{max-width:1080px;margin:0 auto;padding:48px 40px 80px}
+
+.masthead{display:flex;justify-content:space-between;align-items:flex-start;
+  gap:32px;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.masthead h1{margin:0;font-size:30px;letter-spacing:-0.02em;font-weight:650}
+.masthead .sub{margin:6px 0 0;color:var(--muted);font-size:14px}
+.stamp{border:1.5px solid var(--stamp);color:var(--stamp);padding:8px 12px;
+  font-family:var(--mono);font-size:11px;line-height:1.5;text-transform:uppercase;
+  letter-spacing:0.08em;white-space:nowrap}
+
+section{margin-top:44px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);
+  margin:0 0 4px;font-weight:650}
+.lede{margin:0 0 18px;color:var(--muted);font-size:14px}
+.headline-stat{margin:2px 0 0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;
+  color:var(--ink);font-weight:400}
+.headline-stat strong{font-weight:680}
+.money{margin:12px 0 0;padding:12px 16px;background:var(--stop-bg);
+  border-left:4px solid var(--stop);font-size:14.5px;color:var(--money-ink)}
+.money strong{color:var(--stop);font-weight:680;font-variant-numeric:tabular-nums}
+.caption{margin:12px 24px 4px;font-size:12.5px;color:var(--muted);line-height:1.5;
+  max-width:70ch}
+.sign{margin-top:6px;line-height:1.6}
+.sign strong{color:var(--ink)}
+
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.count{background:var(--card);border:1px solid var(--rule);padding:20px 22px}
+.count .n{font-size:52px;line-height:1;font-weight:600;letter-spacing:-0.04em;
+  font-variant-numeric:tabular-nums}
+.count .l{margin-top:8px;font-size:13px;font-weight:600}
+.count .d{margin-top:2px;font-size:12.5px;color:var(--muted)}
+.count.stop{border-top:4px solid var(--stop)} .count.stop .n{color:var(--stop)}
+.count.watch{border-top:4px solid var(--watch)} .count.watch .n{color:var(--watch)}
+.count.clear{border-top:4px solid var(--clear)} .count.clear .n{color:var(--clear)}
+
+.person{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--stop);
+  padding:16px 20px;margin-bottom:10px}
+.person .top{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.person .nm{font-weight:650;font-size:16px}
+.person .meta{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.person ul{margin:10px 0 0;padding-left:18px}
+.person li{margin:3px 0;font-size:14px}
+.person li b{font-weight:600}
+.person li span{color:var(--muted)}
+
+.runway{background:var(--card);border:1px solid var(--rule);padding:24px 8px 8px}
+.legend{display:flex;gap:20px;font-size:12.5px;color:var(--muted);margin:14px 0 0;
+  padding:0 24px 8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%}
+
+table{width:100%;border-collapse:collapse;background:var(--card);
+  border:1px solid var(--rule);font-size:13.5px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;
+  color:var(--muted);padding:11px 14px;border-bottom:1.5px solid var(--rule-strong);
+  font-weight:650}
+td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.ref{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+td.detail{color:var(--muted)}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.07em;padding:3px 8px;white-space:nowrap;
+  border:1px solid currentColor}
+.tag.stop{color:var(--stop);background:var(--stop-bg)}
+.tag.watch{color:var(--watch);background:var(--watch-bg)}
+.tag.clear{color:var(--clear);background:var(--clear-bg)}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);
+  font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 8px;max-width:62ch}
+.empty{background:var(--card);border:1px solid var(--rule);padding:22px;
+  color:var(--muted);font-size:14px}
+
+/* ---- interactive layer (only shown when JavaScript runs) ---- */
+.toolbar{display:none}
+.js .toolbar{display:flex;position:sticky;top:0;z-index:20;gap:10px;align-items:center;
+  flex-wrap:wrap;margin:0 -40px;padding:12px 40px;
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);background:var(--bar)}
+.toolbar input[type=search]{flex:1 1 220px;min-width:180px;font:inherit;font-size:14px;
+  padding:8px 12px;border:1px solid var(--rule-strong);background:var(--field);color:var(--ink);border-radius:2px}
+.toolbar select{font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--rule-strong);
+  background:var(--field);color:var(--ink);border-radius:2px}
+.chip{font:inherit;font-size:12.5px;font-weight:600;padding:7px 11px;border:1px solid var(--rule-strong);
+  background:var(--field);color:var(--ink);cursor:pointer;border-radius:2px;white-space:nowrap}
+.chip b{font-variant-numeric:tabular-nums;margin-left:4px;font-weight:700}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.chip.stop b{color:var(--stop)} .chip.watch b{color:var(--watch)} .chip.clear b{color:var(--clear)}
+.chip.on b{color:var(--on-ink)}
+.toolbar .shown{font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.theme{font:inherit;font-size:12.5px;font-weight:600;padding:7px 11px;border:1px solid var(--rule-strong);
+  background:var(--field);color:var(--ink);cursor:pointer;border-radius:2px;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px}
+.theme svg{width:14px;height:14px}
+.toolbar .reset{font:inherit;font-size:12.5px;background:none;border:0;color:var(--stamp);
+  cursor:pointer;text-decoration:underline;padding:4px}
+.toolbar .reset[hidden]{display:none}
+input:focus-visible,select:focus-visible,button:focus-visible,tr:focus-visible{outline:2px solid #3B6FD8;outline-offset:1px}
+
+.js .count{cursor:pointer;transition:transform .12s,box-shadow .12s;text-align:left;font:inherit;color:inherit;width:100%}
+.js .count:hover{transform:translateY(-2px);box-shadow:0 4px 14px var(--shadow)}
+.count.on{box-shadow:0 0 0 2px var(--ink)}
+button.count{background:var(--card);border:1px solid var(--rule)}
+
+.is-hidden{display:none!important}
+.js-only{display:none}.js .js-only{display:inline}
+.none{display:none;background:var(--card);border:1px dashed var(--rule-strong);padding:16px 18px;
+  color:var(--muted);font-size:14px}
+.none.on{display:block}
+
+.js th[data-sort]{cursor:pointer;user-select:none;white-space:nowrap}
+.js th[data-sort]:hover{color:var(--ink)}
+th .dir{display:inline-block;width:10px;margin-left:4px;color:var(--ink)}
+
+.js tr.worker{cursor:pointer}
+.js tr.worker:hover td{background:var(--hover)}
+tr.worker td:first-child::before{content:"";display:none}
+.js tr.worker td.ref::before{content:"\25B8";display:inline-block;width:14px;color:var(--muted);
+  transition:transform .15s}
+.js tr.worker.open td.ref::before{transform:rotate(90deg)}
+tr.file{display:none}
+tr.file.open{display:table-row}
+tr.file>td{background:var(--hover);padding:6px 14px 16px 42px}
+.filelist{width:100%;border:0;background:transparent;font-size:13px}
+.filelist td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule)}
+.filelist tr:last-child td{border-bottom:0}
+.filelist .doc{font-weight:600}
+.filelist .muted{color:var(--muted)}
+
+.whatif{display:none;align-items:center;gap:16px;flex-wrap:wrap;padding:0 24px 18px}
+.js .whatif{display:flex}
+.whatif label{font-size:13px;font-weight:600}
+.whatif input[type=range]{flex:1 1 260px;accent-color:var(--stamp)}
+.whatif .when{font-family:var(--mono);font-size:12.5px;min-width:96px}
+.whatif .mini{display:flex;gap:14px;font-size:13px;font-variant-numeric:tabular-nums}
+.whatif .mini b{font-size:17px;margin-right:3px}
+.whatif .mini .stop b{color:var(--stop)} .whatif .mini .watch b{color:var(--watch)}
+.whatif .mini .clear b{color:var(--clear)}
+.whatif-note{margin:0 24px 14px;font-size:13px;color:var(--muted);min-height:1.5em}
+.whatif-note b{color:var(--stop)}
+svg .lane{cursor:pointer}
+svg .lane:hover text{text-decoration:underline}
+svg circle{cursor:pointer;transition:r .12s}
+svg circle:hover{r:7}
+section a[data-goto],.whatif-note a{color:inherit;text-decoration:underline;
+  text-decoration-color:var(--rule-strong);text-underline-offset:3px}
+section a[data-goto]:hover,.whatif-note a:hover{text-decoration-color:currentColor}
+.tip{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:var(--on-ink);font-size:12.5px;
+  line-height:1.4;padding:8px 10px;border-radius:3px;max-width:280px;opacity:0;transition:opacity .1s}
+.tip.on{opacity:1}
+.tip b{display:block;margin-bottom:2px}
+@keyframes flash{0%{background:var(--flash)}100%{background:transparent}}
+.flash td{animation:flash 1.6s ease}
+
+@media print{
+  :root,[data-theme=dark]{--ink:#1B2430;--muted:#5D6B7A;--paper:#fff;--card:#fff;--rule:#DDDCD4;
+    --rule-strong:#B9B8AD;--stop:#A8322B;--stop-bg:#F6E9E7;--watch:#9A6614;--watch-bg:#F8F0E0;
+    --clear:#2A6349;--clear-bg:#E7F0EA;--stamp:#2A3F6B;--field:#fff;--hover:#fff;--lane:#EFEEE8;
+    --grid:#DDDCD4;--area:#E7F0EA;--line:#2A6349;--money-ink:#6E241F;color-scheme:light}
+  .theme,.toolbar,.whatif,.whatif-note,.tip,.none,#whatif-line{display:none!important}
+  .is-hidden{display:revert!important}
+  tr.file{display:none!important}
+  body{background:#fff}
+  .sheet{padding:0;max-width:none}
+  section{break-inside:avoid;margin-top:28px}
+  .person,.runway,table{break-inside:avoid}
+}
+@media (max-width:720px){
+  .sheet{padding:28px 18px 60px}
+  .counts{grid-template-columns:1fr}
+  .masthead{flex-direction:column}
+}
+</style></head><body><div class='sheet'>
+<div class='masthead'><div>
+<h1>Sample Care Agency (made-up workers)</h1>
+<p class='sub'>Compliance status &middot; week ending Wednesday 23 December 2026</p></div>
+<div class='stamp'>Prepared by Axis Labs<br>23.12.2026<br>5 active workers</div></div>
+<div class='toolbar' id='toolbar' role='search'>
+<input type='search' id='q' placeholder='Search a name, ref or requirement…' aria-label='Search workers'>
+<button type='button' class='chip on' data-status=''>All<b>5</b></button>
+<button type='button' class='chip stop' data-status='blocked'>Cannot work<b>2</b></button>
+<button type='button' class='chip watch' data-status='at_risk'>Attention<b>2</b></button>
+<button type='button' class='chip clear' data-status='placeable'>Clear<b>1</b></button>
+<select id='role' aria-label='Filter by role'><option value=''>All roles</option>
+<option value='hsc_care_worker'>Care worker</option>
+<option value='hsc_registered_nurse'>Registered nurse</option>
+<option value='hsc_senior_care_worker'>Senior care worker</option>
+<option value='hsc_support_worker'>Support worker</option>
+</select>
+<button type='button' class='reset' id='reset' hidden>Clear filters</button>
+<button type='button' class='theme' id='theme' aria-label='Switch colour theme'></button>
+<span class='shown' id='shown' aria-live='polite'></span></div>
+<section><h2>Where you stand today</h2>
+<p class='headline-stat'>Of your <strong>5</strong> active workers, <strong>2</strong> cannot legally be placed today, and <strong>2</strong> more can't work within 90 days if nothing is chased.</p>
+<p class='money'>If each placement earns you around &pound;75/day, that is up to <strong>&pound;150/day</strong> in placements you can't fill while these workers are unplaceable.</p>
+<p class='lede'>Every active worker, checked against the requirements for their role and your client contracts.</p>
+<div class='counts'>
+<button type='button' class='count stop' data-status='blocked' title='Show only these workers'><div class='n'>2</div><div class='l'>Cannot work</div><div class='d'>A required check is missing or out of date</div></button>
+<button type='button' class='count watch' data-status='at_risk' title='Show only these workers'><div class='n'>2</div><div class='l'>Needs attention</div><div class='d'>Expiring soon, unverified, or awaiting a decision</div></button>
+<button type='button' class='count clear' data-status='placeable' title='Show only these workers'><div class='n'>1</div><div class='l'>Clear to place</div><div class='d'>Complete and in date</div></button>
+</div></section>
+<section><h2>Cannot work today</h2>
+<p class='lede'>These workers should not be placed until the items below are resolved.</p>
+<div class='person' data-ref='1042' data-status='blocked' data-role='hsc_care_worker' data-search='1042 jane smith care worker  safeguarding adults training key information document signed agency terms and worker agreement'><div class='top'>
+<div class='nm'>Jane Smith</div>
+<div class='meta'>1042 &middot; Care worker</div></div><ul>
+<li><b>Safeguarding adults training</b> <span>&mdash; Expired 22 days ago</span></li>
+</ul></div>
+<div class='person' data-ref='1045' data-status='blocked' data-role='hsc_support_worker' data-search='1045 lucy price support worker  enhanced dbs with adults barred list employment history and references occupational health clearance safeguarding adults training care certificate qualification certificates key information document signed agency terms and worker agreement'><div class='top'>
+<div class='nm'>Lucy Price</div>
+<div class='meta'>1045 &middot; Support worker</div></div><ul>
+<li><b>Enhanced DBS with adults barred list</b> <span>&mdash; No document on file</span></li>
+<li><b>Employment history and references</b> <span>&mdash; No document on file</span></li>
+<li><b>Occupational health clearance</b> <span>&mdash; No document on file</span></li>
+<li><b>Safeguarding adults training</b> <span>&mdash; No document on file</span></li>
+</ul></div>
+<div class='none'>No workers who can't work match your filters.</div>
+</section>
+<section><h2>The next 90 days</h2>
+<p class='lede'>What happens if nothing is chased between now and 23 March. <strong>2 more workers can't work by then.</strong></p>
+<div class='runway'>
+<div class='whatif'><label for='whatif'>See your board on</label><input type='range' id='whatif' min='0' max='13' step='1' value='0' aria-describedby='whatif-note'><span class='when' id='whatif-when'></span><span class='mini'><span class='stop'><b id='wf-b'>0</b>cannot work</span><span class='watch'><b id='wf-a'>0</b>attention</span><span class='clear'><b id='wf-p'>0</b>clear</span></span></div>
+<p class='whatif-note' id='whatif-note'></p>
+<svg viewBox="0 0 1000 256" width="100%" role="img" aria-label="Placeable workers over the next 90 days"><line x1="176.0" y1="18" x2="176.0" y2="238" style="stroke:var(--grid)" stroke-width="1"/><text x="176.0" y="252" font-size="11" style="fill:var(--muted)" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">23 Dec</text><line x1="437.3" y1="18" x2="437.3" y2="238" style="stroke:var(--grid)" stroke-width="1"/><text x="437.3" y="252" font-size="11" style="fill:var(--muted)" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">22 Jan</text><line x1="698.7" y1="18" x2="698.7" y2="238" style="stroke:var(--grid)" stroke-width="1"/><text x="698.7" y="252" font-size="11" style="fill:var(--muted)" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">21 Feb</text><line x1="960.0" y1="18" x2="960.0" y2="238" style="stroke:var(--grid)" stroke-width="1"/><text x="960.0" y="252" font-size="11" style="fill:var(--muted)" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">23 Mar</text><path d="M 176.0 126.0 L 237.0 126.0 L 298.0 126.0 L 358.9 126.0 L 419.9 126.0 L 480.9 126.0 L 541.9 126.0 L 602.8 126.0 L 663.8 126.0 L 724.8 126.0 L 785.8 126.0 L 846.8 126.0 L 907.7 126.0 L 960.0 126.0 L 960.0 150 L 176 150 Z" style="fill:var(--area)" opacity="0.75"/><path d="M 176.0 126.0 L 237.0 126.0 L 298.0 126.0 L 358.9 126.0 L 419.9 126.0 L 480.9 126.0 L 541.9 126.0 L 602.8 126.0 L 663.8 126.0 L 724.8 126.0 L 785.8 126.0 L 846.8 126.0 L 907.7 126.0 L 960.0 126.0" fill="none" style="stroke:var(--line)" stroke-width="2.5"/><text x="164" y="34.0" font-size="11" style="fill:var(--muted)" text-anchor="end" font-family="ui-monospace,Menlo,monospace">5</text><text x="164" y="154" font-size="11" style="fill:var(--muted)" text-anchor="end" font-family="ui-monospace,Menlo,monospace">0</text><text x="164" y="16" font-size="11" style="fill:var(--ink)" text-anchor="end" font-weight="600">Placeable</text><g class="lane" data-goto="1043"><rect x="0" y="187.0" width="960" height="26" fill="transparent"/><line x1="176" y1="199.0" x2="960" y2="199.0" style="stroke:var(--lane)" stroke-width="1"/><text x="164" y="203.0" font-size="12.5" style="fill:var(--ink)" text-anchor="end">Kwame Mensah</text><circle cx="358.9" cy="199.0" r="5" style="fill:var(--stop)" data-tip-title="Kwame Mensah: Mandatory training - Core Skills Training Framework" data-tip="Lapses 13 Jan 2027. Expires in 21 days"><title>Mandatory training - Core Skills Training Framework — Expires in 21 days</title></circle></g><g class="lane" data-goto="1046"><rect x="0" y="213.0" width="960" height="26" fill="transparent"/><line x1="176" y1="225.0" x2="960" y2="225.0" style="stroke:var(--lane)" stroke-width="1"/><text x="164" y="229.0" font-size="12.5" style="fill:var(--ink)" text-anchor="end">Ahmed Khan</text><circle cx="393.8" cy="225.0" r="5" style="fill:var(--stop)" data-tip-title="Ahmed Khan: Right to work in the UK" data-tip="Lapses 17 Jan 2027. Expires in 25 days"><title>Right to work in the UK — Expires in 25 days</title></circle></g><line id="whatif-line" x1="176" y1="18" x2="176" y2="238" style="stroke:var(--stamp)" stroke-width="1.5" stroke-dasharray="4 3" data-left="176" data-width="784" data-horizon="90" opacity="0"/></svg>
+<div class='legend'><span><i style='background:var(--stop)'></i>Lapse stops the worker working</span><span><i style='background:var(--watch)'></i>Lapse needs a decision</span><span>Hover a marker for details &middot; click a name to open their file</span></div>
+<p class='caption'>The green line is how many workers are clear to place. Each dot is a worker losing a required document on that date, with nobody chasing it. The line steps down as they fall out of compliance.</p>
+</div></section>
+<section><h2>What we are chasing this week</h2>
+<p class='lede'>Ordered by impact. Difficulty reflects how long each item typically takes to obtain.</p>
+<table class='sortable' id='chase'><thead><tr><th data-sort='num'>Priority</th><th data-sort='text'>Worker</th><th data-sort='text'>Requirement</th><th data-sort='num'>Difficulty</th><th data-sort='num'>Detail</th></tr></thead><tbody>
+<tr data-ref='1042' data-status='blocked' data-role='hsc_care_worker' data-search='1042 jane smith care worker safeguarding adults training safeguarding adults training key information document signed agency terms and worker agreement'><td data-v='0'><span class='tag stop'>Stops work</span></td><td><a href='#w-1042' data-goto='1042'>Jane Smith</a></td><td>Safeguarding adults training</td><td class='ref' data-v='2'>Medium</td><td class='detail' data-v='-22'>Expired 22 days ago</td></tr>
+<tr data-ref='1046' data-status='at_risk' data-role='hsc_care_worker' data-search='1046 ahmed khan care worker care certificate right to work in the uk care certificate key information document signed agency terms and worker agreement'><td data-v='1'><span class='tag watch'>Decide</span></td><td><a href='#w-1046' data-goto='1046'>Ahmed Khan</a></td><td>Care Certificate</td><td class='ref' data-v='2'>Medium</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1045' data-status='blocked' data-role='hsc_support_worker' data-search='1045 lucy price support worker enhanced dbs with adults barred list enhanced dbs with adults barred list employment history and references occupational health clearance safeguarding adults training care certificate qualification certificates key information document signed agency terms and worker agreement'><td data-v='0'><span class='tag stop'>Stops work</span></td><td><a href='#w-1045' data-goto='1045'>Lucy Price</a></td><td>Enhanced DBS with adults barred list</td><td class='ref' data-v='3'>High</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1045' data-status='blocked' data-role='hsc_support_worker' data-search='1045 lucy price support worker employment history and references enhanced dbs with adults barred list employment history and references occupational health clearance safeguarding adults training care certificate qualification certificates key information document signed agency terms and worker agreement'><td data-v='0'><span class='tag stop'>Stops work</span></td><td><a href='#w-1045' data-goto='1045'>Lucy Price</a></td><td>Employment history and references</td><td class='ref' data-v='4'>Very High</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1045' data-status='blocked' data-role='hsc_support_worker' data-search='1045 lucy price support worker occupational health clearance enhanced dbs with adults barred list employment history and references occupational health clearance safeguarding adults training care certificate qualification certificates key information document signed agency terms and worker agreement'><td data-v='0'><span class='tag stop'>Stops work</span></td><td><a href='#w-1045' data-goto='1045'>Lucy Price</a></td><td>Occupational health clearance</td><td class='ref' data-v='2'>Medium</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1045' data-status='blocked' data-role='hsc_support_worker' data-search='1045 lucy price support worker safeguarding adults training enhanced dbs with adults barred list employment history and references occupational health clearance safeguarding adults training care certificate qualification certificates key information document signed agency terms and worker agreement'><td data-v='0'><span class='tag stop'>Stops work</span></td><td><a href='#w-1045' data-goto='1045'>Lucy Price</a></td><td>Safeguarding adults training</td><td class='ref' data-v='2'>Medium</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1045' data-status='blocked' data-role='hsc_support_worker' data-search='1045 lucy price support worker care certificate enhanced dbs with adults barred list employment history and references occupational health clearance safeguarding adults training care certificate qualification certificates key information document signed agency terms and worker agreement'><td data-v='1'><span class='tag watch'>Decide</span></td><td><a href='#w-1045' data-goto='1045'>Lucy Price</a></td><td>Care Certificate</td><td class='ref' data-v='2'>Medium</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1045' data-status='blocked' data-role='hsc_support_worker' data-search='1045 lucy price support worker qualification certificates enhanced dbs with adults barred list employment history and references occupational health clearance safeguarding adults training care certificate qualification certificates key information document signed agency terms and worker agreement'><td data-v='1'><span class='tag watch'>Decide</span></td><td><a href='#w-1045' data-goto='1045'>Lucy Price</a></td><td>Qualification certificates</td><td class='ref' data-v='1'>Low</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1043' data-status='at_risk' data-role='hsc_registered_nurse' data-search='1043 kwame mensah registered nurse mandatory training - core skills training framework mandatory training - core skills training framework key information document signed agency terms and worker agreement'><td data-v='2'><span class='tag watch'>Expiring</span></td><td><a href='#w-1043' data-goto='1043'>Kwame Mensah</a></td><td>Mandatory training - Core Skills Training Framework</td><td class='ref' data-v='3'>High</td><td class='detail' data-v='21'>Expires in 21 days</td></tr>
+<tr data-ref='1046' data-status='at_risk' data-role='hsc_care_worker' data-search='1046 ahmed khan care worker right to work in the uk right to work in the uk care certificate key information document signed agency terms and worker agreement'><td data-v='2'><span class='tag watch'>Expiring</span></td><td><a href='#w-1046' data-goto='1046'>Ahmed Khan</a></td><td>Right to work in the UK</td><td class='ref' data-v='1'>Low</td><td class='detail' data-v='25'>Expires in 25 days</td></tr>
+<tr data-ref='1046' data-status='at_risk' data-role='hsc_care_worker' data-search='1046 ahmed khan care worker key information document right to work in the uk care certificate key information document signed agency terms and worker agreement'><td data-v='3'><span class='tag clear'>Action</span></td><td><a href='#w-1046' data-goto='1046'>Ahmed Khan</a></td><td>Key Information Document</td><td class='ref' data-v='1'>Low</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1046' data-status='at_risk' data-role='hsc_care_worker' data-search='1046 ahmed khan care worker signed agency terms and worker agreement right to work in the uk care certificate key information document signed agency terms and worker agreement'><td data-v='3'><span class='tag clear'>Action</span></td><td><a href='#w-1046' data-goto='1046'>Ahmed Khan</a></td><td>Signed agency terms and worker agreement</td><td class='ref' data-v='1'>Low</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1042' data-status='blocked' data-role='hsc_care_worker' data-search='1042 jane smith care worker key information document safeguarding adults training key information document signed agency terms and worker agreement'><td data-v='3'><span class='tag clear'>Action</span></td><td><a href='#w-1042' data-goto='1042'>Jane Smith</a></td><td>Key Information Document</td><td class='ref' data-v='1'>Low</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1042' data-status='blocked' data-role='hsc_care_worker' data-search='1042 jane smith care worker signed agency terms and worker agreement safeguarding adults training key information document signed agency terms and worker agreement'><td data-v='3'><span class='tag clear'>Action</span></td><td><a href='#w-1042' data-goto='1042'>Jane Smith</a></td><td>Signed agency terms and worker agreement</td><td class='ref' data-v='1'>Low</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1043' data-status='at_risk' data-role='hsc_registered_nurse' data-search='1043 kwame mensah registered nurse key information document mandatory training - core skills training framework key information document signed agency terms and worker agreement'><td data-v='3'><span class='tag clear'>Action</span></td><td><a href='#w-1043' data-goto='1043'>Kwame Mensah</a></td><td>Key Information Document</td><td class='ref' data-v='1'>Low</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1043' data-status='at_risk' data-role='hsc_registered_nurse' data-search='1043 kwame mensah registered nurse signed agency terms and worker agreement mandatory training - core skills training framework key information document signed agency terms and worker agreement'><td data-v='3'><span class='tag clear'>Action</span></td><td><a href='#w-1043' data-goto='1043'>Kwame Mensah</a></td><td>Signed agency terms and worker agreement</td><td class='ref' data-v='1'>Low</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1045' data-status='blocked' data-role='hsc_support_worker' data-search='1045 lucy price support worker key information document enhanced dbs with adults barred list employment history and references occupational health clearance safeguarding adults training care certificate qualification certificates key information document signed agency terms and worker agreement'><td data-v='3'><span class='tag clear'>Action</span></td><td><a href='#w-1045' data-goto='1045'>Lucy Price</a></td><td>Key Information Document</td><td class='ref' data-v='1'>Low</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1045' data-status='blocked' data-role='hsc_support_worker' data-search='1045 lucy price support worker signed agency terms and worker agreement enhanced dbs with adults barred list employment history and references occupational health clearance safeguarding adults training care certificate qualification certificates key information document signed agency terms and worker agreement'><td data-v='3'><span class='tag clear'>Action</span></td><td><a href='#w-1045' data-goto='1045'>Lucy Price</a></td><td>Signed agency terms and worker agreement</td><td class='ref' data-v='1'>Low</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1044' data-status='placeable' data-role='hsc_senior_care_worker' data-search='1044 ola bakare senior care worker key information document key information document signed agency terms and worker agreement'><td data-v='3'><span class='tag clear'>Action</span></td><td><a href='#w-1044' data-goto='1044'>Ola Bakare</a></td><td>Key Information Document</td><td class='ref' data-v='1'>Low</td><td class='detail' data-v='-1'>No document on file</td></tr>
+<tr data-ref='1044' data-status='placeable' data-role='hsc_senior_care_worker' data-search='1044 ola bakare senior care worker signed agency terms and worker agreement key information document signed agency terms and worker agreement'><td data-v='3'><span class='tag clear'>Action</span></td><td><a href='#w-1044' data-goto='1044'>Ola Bakare</a></td><td>Signed agency terms and worker agreement</td><td class='ref' data-v='1'>Low</td><td class='detail' data-v='-1'>No document on file</td></tr>
+</tbody></table>
+<div class='none'>Nothing to chase matches your filters.</div></section>
+<section><h2>Full register</h2>
+<p class='lede'>Every active worker and their current position. <span class='js-only'>Click a worker to see every check in their file.</span></p>
+<table class='sortable' id='register'><thead><tr><th data-sort='text'>Ref</th><th data-sort='text'>Worker</th><th data-sort='text'>Role</th><th data-sort='num'>Status</th><th>Detail</th></tr></thead><tbody>
+<tr class='worker' id='w-1042' tabindex='0' aria-expanded='false' data-ref='1042' data-status='blocked' data-role='hsc_care_worker' data-search='1042 jane smith care worker  safeguarding adults training key information document signed agency terms and worker agreement'><td class='ref'>1042</td><td>Jane Smith</td><td class='detail'>Care worker</td><td data-v='0'><span class='tag stop'>Cannot work</span></td><td class='detail'>Cannot work: Safeguarding adults training</td></tr>
+<tr class='file' data-file='1042'><td colspan='5'><table class='filelist'><tr><td style='width:120px'><span class='tag stop'>Expired</span></td><td class='doc'>Safeguarding adults training</td><td class='muted'>Expired 22 days ago</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Key Information Document</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Good practice</td></tr><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Signed agency terms and worker agreement</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Good practice</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Care Certificate</td><td class='muted'>No expiry</td><td class='muted' style='white-space:nowrap'>Needs a decision</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Employment history and references</td><td class='muted'>Valid until a triggering event occurs</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Enhanced DBS with adults barred list</td><td class='muted'>Valid for 696 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Identity verification</td><td class='muted'>Valid until a triggering event occurs</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Occupational health clearance</td><td class='muted'>Valid for 796 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Qualification certificates</td><td class='muted'>No expiry</td><td class='muted' style='white-space:nowrap'>Needs a decision</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Right to work in the UK</td><td class='muted'>No expiry - indefinite</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr></table></td></tr>
+<tr class='worker' id='w-1045' tabindex='0' aria-expanded='false' data-ref='1045' data-status='blocked' data-role='hsc_support_worker' data-search='1045 lucy price support worker  enhanced dbs with adults barred list employment history and references occupational health clearance safeguarding adults training care certificate qualification certificates key information document signed agency terms and worker agreement'><td class='ref'>1045</td><td>Lucy Price</td><td class='detail'>Support worker</td><td data-v='0'><span class='tag stop'>Cannot work</span></td><td class='detail'>Cannot work: Enhanced DBS with adults barred list, Employment history and references, Occupational health clearance (+1 more)</td></tr>
+<tr class='file' data-file='1045'><td colspan='5'><table class='filelist'><tr><td style='width:120px'><span class='tag stop'>Missing</span></td><td class='doc'>Employment history and references</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag stop'>Missing</span></td><td class='doc'>Enhanced DBS with adults barred list</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag stop'>Missing</span></td><td class='doc'>Occupational health clearance</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag stop'>Missing</span></td><td class='doc'>Safeguarding adults training</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Care Certificate</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Needs a decision</td></tr><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Key Information Document</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Good practice</td></tr><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Qualification certificates</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Needs a decision</td></tr><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Signed agency terms and worker agreement</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Good practice</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Identity verification</td><td class='muted'>Valid until a triggering event occurs</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Right to work in the UK</td><td class='muted'>No expiry - indefinite</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr></table></td></tr>
+<tr class='worker' id='w-1046' tabindex='0' aria-expanded='false' data-ref='1046' data-status='at_risk' data-role='hsc_care_worker' data-search='1046 ahmed khan care worker  right to work in the uk care certificate key information document signed agency terms and worker agreement'><td class='ref'>1046</td><td>Ahmed Khan</td><td class='detail'>Care worker</td><td data-v='1'><span class='tag watch'>Attention</span></td><td class='detail'>Right to work in the UK expires in 25 days</td></tr>
+<tr class='file' data-file='1046'><td colspan='5'><table class='filelist'><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Care Certificate</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Needs a decision</td></tr><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Key Information Document</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Good practice</td></tr><tr><td style='width:120px'><span class='tag watch'>Expiring</span></td><td class='doc'>Right to work in the UK</td><td class='muted'>Expires in 25 days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Signed agency terms and worker agreement</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Good practice</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Employment history and references</td><td class='muted'>Valid until a triggering event occurs</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Enhanced DBS with adults barred list</td><td class='muted'>Valid for 756 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Identity verification</td><td class='muted'>Valid until a triggering event occurs</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Occupational health clearance</td><td class='muted'>Valid for 1006 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Qualification certificates</td><td class='muted'>No expiry</td><td class='muted' style='white-space:nowrap'>Needs a decision</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Safeguarding adults training</td><td class='muted'>Valid for 517 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr></table></td></tr>
+<tr class='worker' id='w-1043' tabindex='0' aria-expanded='false' data-ref='1043' data-status='at_risk' data-role='hsc_registered_nurse' data-search='1043 kwame mensah registered nurse  mandatory training - core skills training framework key information document signed agency terms and worker agreement'><td class='ref'>1043</td><td>Kwame Mensah</td><td class='detail'>Registered nurse</td><td data-v='1'><span class='tag watch'>Attention</span></td><td class='detail'>Mandatory training - Core Skills Training Framework expires in 21 days</td></tr>
+<tr class='file' data-file='1043'><td colspan='5'><table class='filelist'><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Key Information Document</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Good practice</td></tr><tr><td style='width:120px'><span class='tag watch'>Expiring</span></td><td class='doc'>Mandatory training - Core Skills Training Framework</td><td class='muted'>Expires in 21 days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Signed agency terms and worker agreement</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Good practice</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Employment history and references</td><td class='muted'>Valid until a triggering event occurs</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Enhanced DBS with adults barred list</td><td class='muted'>Valid for 976 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Identity verification</td><td class='muted'>Valid until a triggering event occurs</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>NMC registration</td><td class='muted'>Valid for 250 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Occupational health clearance</td><td class='muted'>Valid for 896 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Qualification certificates</td><td class='muted'>No expiry</td><td class='muted' style='white-space:nowrap'>Needs a decision</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Right to work in the UK</td><td class='muted'>Valid for 600 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Safeguarding adults training</td><td class='muted'>Valid for 488 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr></table></td></tr>
+<tr class='worker' id='w-1044' tabindex='0' aria-expanded='false' data-ref='1044' data-status='placeable' data-role='hsc_senior_care_worker' data-search='1044 ola bakare senior care worker  key information document signed agency terms and worker agreement'><td class='ref'>1044</td><td>Ola Bakare</td><td class='detail'>Senior care worker</td><td data-v='2'><span class='tag clear'>Clear</span></td><td class='detail'>Placeable</td></tr>
+<tr class='file' data-file='1044'><td colspan='5'><table class='filelist'><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Key Information Document</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Good practice</td></tr><tr><td style='width:120px'><span class='tag watch'>Missing · decide</span></td><td class='doc'>Signed agency terms and worker agreement</td><td class='muted'>No document on file</td><td class='muted' style='white-space:nowrap'>Good practice</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Care Certificate</td><td class='muted'>No expiry</td><td class='muted' style='white-space:nowrap'>Needs a decision</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Employment history and references</td><td class='muted'>Valid until a triggering event occurs</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Enhanced DBS with adults barred list</td><td class='muted'>Valid for 896 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Identity verification</td><td class='muted'>Valid until a triggering event occurs</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Occupational health clearance</td><td class='muted'>Valid for 696 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Qualification certificates</td><td class='muted'>No expiry</td><td class='muted' style='white-space:nowrap'>Needs a decision</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Right to work in the UK</td><td class='muted'>No expiry - indefinite</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr><tr><td style='width:120px'><span class='tag clear'>Valid</span></td><td class='doc'>Safeguarding adults training</td><td class='muted'>Valid for 447 more days</td><td class='muted' style='white-space:nowrap'>Required to work</td></tr></table></td></tr>
+</tbody></table>
+<div class='none'>No workers match your filters.</div></section>
+<footer>
+<p>This report covers identity, right to work, criminal record checks, professional registration, references, health clearance and mandatory training, assessed against the requirements for each worker's role and your client contracts.</p>
+<p>Re-check periods for criminal record checks are set by your client contracts rather than by law, and are applied here as you have specified them. This report records the position of each file; it is not legal advice and does not replace your own verification decisions.</p>
+<p class='sign'><strong>Axis Labs</strong> &middot; compliance file management for health, social care and education staffing<br>Prepared 23 December 2026 &middot; founder@axislabs.uk</p>
+</footer></div>
+<div class='tip' id='tip' role='tooltip'></div>
+<script type='application/json' id='report-data'>{"dates": ["23 Dec 2026", "30 Dec 2026", "06 Jan 2027", "13 Jan 2027", "20 Jan 2027", "27 Jan 2027", "03 Feb 2027", "10 Feb 2027", "17 Feb 2027", "24 Feb 2027", "03 Mar 2027", "10 Mar 2027", "17 Mar 2027", "23 Mar 2027"], "offsets": [0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 90], "workers": [{"ref": "1042", "name": "Jane Smith", "s": ["blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked"]}, {"ref": "1045", "name": "Lucy Price", "s": ["blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked"]}, {"ref": "1046", "name": "Ahmed Khan", "s": ["at_risk", "at_risk", "at_risk", "at_risk", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked"]}, {"ref": "1043", "name": "Kwame Mensah", "s": ["at_risk", "at_risk", "at_risk", "at_risk", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked", "blocked"]}, {"ref": "1044", "name": "Ola Bakare", "s": ["placeable", "placeable", "placeable", "placeable", "placeable", "placeable", "placeable", "placeable", "placeable", "placeable", "placeable", "placeable", "placeable", "placeable"]}]}</script>
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var data = JSON.parse($("#report-data").textContent);
+  var state = { q: "", status: "", role: "" };
+
+  // ---------------- filtering ----------------
+  var q = $("#q"), role = $("#role"), reset = $("#reset"), shown = $("#shown");
+  function matches(el){
+    if (state.status && el.dataset.status !== state.status) return false;
+    if (state.role && el.dataset.role !== state.role) return false;
+    if (state.q && el.dataset.search.indexOf(state.q) === -1) return false;
+    return true;
+  }
+  function apply(){
+    var visibleWorkers = 0;
+    $$("[data-search]").forEach(function(el){
+      var ok = matches(el);
+      el.classList.toggle("is-hidden", !ok);
+      if (el.classList.contains("worker")) {
+        if (ok) visibleWorkers++;
+        var file = $("tr.file[data-file='" + el.dataset.ref + "']");
+        if (file) file.classList.toggle("is-hidden", !ok);
+      }
+    });
+    // per-section "nothing matches" notes
+    $$("section").forEach(function(sec){
+      var none = $(".none", sec);
+      if (!none) return;
+      var items = $$("[data-search]", sec);
+      none.classList.toggle("on", items.length > 0 && items.every(function(e){ return e.classList.contains("is-hidden"); }));
+    });
+    $$(".chip[data-status]").forEach(function(c){ c.classList.toggle("on", c.dataset.status === state.status); });
+    $$(".count[data-status]").forEach(function(c){ c.classList.toggle("on", !!state.status && c.dataset.status === state.status); });
+    var filtered = !!(state.q || state.status || state.role);
+    reset.hidden = !filtered;
+    shown.textContent = filtered ? ("Showing " + visibleWorkers + " of " + data.workers.length + " workers") : "";
+  }
+  q.addEventListener("input", function(){ state.q = q.value.trim().toLowerCase(); apply(); });
+  if (role) role.addEventListener("change", function(){ state.role = role.value; apply(); });
+  $$("[data-status].chip, button.count[data-status]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.status = (state.status === b.dataset.status && b.classList.contains("count")) ? "" : b.dataset.status;
+      apply();
+      if (b.classList.contains("count")) $("#register").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  reset.addEventListener("click", function(){
+    state = { q: "", status: "", role: "" }; q.value = ""; if (role) role.value = ""; apply();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    if (e.key === "Escape" && document.activeElement === q) { q.value = ""; state.q = ""; apply(); q.blur(); }
+  });
+
+  // ---------------- worker files ----------------
+  function toggle(row, open){
+    var file = $("tr.file[data-file='" + row.dataset.ref + "']");
+    var willOpen = open === undefined ? !row.classList.contains("open") : open;
+    row.classList.toggle("open", willOpen);
+    row.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    if (file) file.classList.toggle("open", willOpen);
+  }
+  $$("tr.worker").forEach(function(row){
+    row.addEventListener("click", function(){ toggle(row); });
+    row.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(row); }
+    });
+  });
+  function goTo(ref){
+    var row = document.getElementById("w-" + ref);
+    if (!row) return;
+    if (row.classList.contains("is-hidden")) { $("#reset").click(); }
+    toggle(row, true);
+    row.scrollIntoView({ behavior: "smooth", block: "center" });
+    row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash");
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-goto]");
+    if (!t) return;
+    e.preventDefault();
+    goTo(t.getAttribute("data-goto"));
+  });
+
+  // ---------------- sorting ----------------
+  $$("table.sortable").forEach(function(table){
+    var heads = $$("th", table);
+    heads.forEach(function(th, col){
+      if (!th.dataset.sort) return;
+      th.setAttribute("role", "button");
+      th.tabIndex = 0;
+      var dir = document.createElement("span"); dir.className = "dir"; th.appendChild(dir);
+      function sort(){
+        var asc = th.dataset.dir !== "asc";
+        heads.forEach(function(h){ delete h.dataset.dir; var d = $(".dir", h); if (d) d.textContent = ""; });
+        th.dataset.dir = asc ? "asc" : "desc";
+        dir.textContent = asc ? "▲" : "▼";
+        var body = table.tBodies[0];
+        var groups = [];
+        $$(":scope > tr", body).forEach(function(r){
+          if (r.classList.contains("file")) { groups[groups.length - 1].push(r); }
+          else groups.push([r]);
+        });
+        groups.sort(function(a, b){
+          var ca = a[0].cells[col], cb = b[0].cells[col];
+          var va, vb;
+          if (th.dataset.sort === "num") { va = parseFloat(ca.dataset.v); vb = parseFloat(cb.dataset.v); }
+          else { va = ca.textContent.trim().toLowerCase(); vb = cb.textContent.trim().toLowerCase(); }
+          var r = va < vb ? -1 : va > vb ? 1 : 0;
+          return asc ? r : -r;
+        });
+        groups.forEach(function(g){ g.forEach(function(r){ body.appendChild(r); }); });
+      }
+      th.addEventListener("click", sort);
+      th.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
+    });
+  });
+
+  // ---------------- what-if slider ----------------
+  var slider = $("#whatif"), line = $("#whatif-line");
+  function whatif(){
+    var i = +slider.value, b = 0, a = 0, p = 0, lost = [];
+    data.workers.forEach(function(w){
+      var s = w.s[i];
+      if (s === "blocked") b++; else if (s === "at_risk") a++; else p++;
+      if (w.s[0] !== "blocked" && s === "blocked") lost.push(w);
+    });
+    $("#wf-b").textContent = b; $("#wf-a").textContent = a; $("#wf-p").textContent = p;
+    $("#whatif-when").textContent = i === 0 ? "today" : data.dates[i];
+    var note = $("#whatif-note");
+    if (i === 0) note.textContent = "Drag the slider to see who drops out if nothing is chased.";
+    else if (!lost.length) note.textContent = "Nobody else stops being able to work by " + data.dates[i] + ".";
+    else {
+      note.innerHTML = "";
+      var strong = document.createElement("b");
+      strong.textContent = lost.length + " more worker" + (lost.length === 1 ? "" : "s") + " can't work by " + data.dates[i] + ": ";
+      note.appendChild(strong);
+      lost.forEach(function(w, k){
+        var link = document.createElement("a");
+        link.href = "#w-" + w.ref; link.setAttribute("data-goto", w.ref); link.textContent = w.name;
+        note.appendChild(link);
+        if (k < lost.length - 1) note.appendChild(document.createTextNode(", "));
+      });
+    }
+    if (line) {
+      var x = +line.dataset.left + (data.offsets[i] / +line.dataset.horizon) * +line.dataset.width;
+      line.setAttribute("x1", x); line.setAttribute("x2", x);
+      line.setAttribute("opacity", i === 0 ? "0" : "1");
+    }
+  }
+  if (slider) { slider.addEventListener("input", whatif); whatif(); }
+
+  // ---------------- chart tooltips ----------------
+  var tip = $("#tip");
+  $$("circle[data-tip]").forEach(function(c){
+    var t = $("title", c); if (t) t.remove();
+    c.addEventListener("mouseenter", function(){
+      tip.innerHTML = "";
+      var b = document.createElement("b"); b.textContent = c.dataset.tipTitle; tip.appendChild(b);
+      tip.appendChild(document.createTextNode(c.dataset.tip));
+      tip.classList.add("on");
+    });
+    c.addEventListener("mousemove", function(e){
+      var x = Math.min(e.clientX + 14, window.innerWidth - 300);
+      tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px";
+    });
+    c.addEventListener("mouseleave", function(){ tip.classList.remove("on"); });
+  });
+
+  // ---------------- light / dark ----------------
+  var themeBtn = $("#theme");
+  var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  function paintTheme(){
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeBtn.innerHTML = (dark ? SUN : MOON) + (dark ? "Light" : "Dark");
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  themeBtn.addEventListener("click", function(){
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("axis-theme", next); } catch (e) {}
+    paintTheme();
+  });
+  if (window.matchMedia) {
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    var follow = function(e){
+      var saved; try { saved = localStorage.getItem("axis-theme"); } catch (err) {}
+      if (saved !== "light" && saved !== "dark") {
+        document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light"); paintTheme();
+      }
+    };
+    if (mq.addEventListener) mq.addEventListener("change", follow);
+  }
+  paintTheme();
+
+  apply();
+})();
+</script>
+</body></html>
