@@ -165,24 +165,26 @@ nav .btn{padding:9px 16px;font-size:15px}
 </div></section>
 
 <style>
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
-@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.plans{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:1100px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.plans{grid-template-columns:1fr}}
 .plan{border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column}
 .plan.pick{border:2px solid var(--blue)}
 .plan .who{color:var(--mute);font-size:14.5px;margin:0 0 12px}
 .plan .price{font-family:Literata,serif;font-size:30px;font-weight:600;line-height:1}.plan .price span{font:400 14px Inter,sans-serif;color:var(--mute)}
 .plan ul{margin:14px 0 0;padding-left:18px;font-size:15px}.plan li{margin:5px 0}
 .badge{align-self:flex-start;background:var(--blue);color:var(--bg);font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px;margin-bottom:10px}
+.plan .extra{margin:6px 0 0;font-size:13px;color:var(--mute)}
 .pilot{margin-top:22px;padding:18px 22px;background:var(--soft);border-radius:8px}
 </style>
 <section id="plans"><div class="wrap">
   <h2>Plans</h2>
-  <p style="color:var(--mute);max-width:44em">Monthly, no long contract, cancel with 30 days' notice. Your number of active workers sets the smallest plan; choose a bigger one for more service.</p>
+  <p style="color:var(--mute);max-width:44em">Monthly, no long contract, cancel with 30 days' notice (Starter has a 3-month minimum). Each plan includes a set number of workers. Go over it and you pay a small fee per extra worker, so there's no sudden jump in price. Every active worker is tracked, so nobody slips through. Bigger plans add more service: more frequent reports, and we do the chasing.</p>
   <div class="plans">
-    <div class="plan"><h3>Essentials</h3><p class="who">Up to 50 workers</p><div class="price">£750<span> / month</span></div><ul><li>Weekly report</li><li>Chase messages written for you</li><li>Your team sends them</li><li>Review call every 3 months</li></ul></div>
-    <div class="plan pick"><span class="badge">Most agencies</span><h3>Managed</h3><p class="who">Up to 150 workers</p><div class="price">£1,500<span> / month</span></div><ul><li>Weekly report</li><li>We send approved emails and follow up</li><li>Monthly review call</li><li>Support within 1 working day</li></ul></div>
-    <div class="plan"><h3>Managed Plus</h3><p class="who">Up to 300 workers</p><div class="price">£2,500<span> / month</span></div><ul><li>Reports twice a week</li><li>Up to 3 branches</li><li>Monthly inspection summary</li><li>Same-day support</li></ul></div>
-    <div class="plan"><h3>Enterprise</h3><p class="who">300+ workers</p><div class="price">From £3,500<span> / month</span></div><ul><li>Set up around how you work</li><li>Unlimited branches</li><li>Rules for individual clients</li><li>Quarterly planning</li></ul></div>
+    <div class="plan"><h3>Starter</h3><p class="who">Up to 25 workers</p><div class="price">£299<span> / month</span></div><p class="extra">then £12 per extra worker</p><ul><li>Report every 2 weeks</li><li>Chase messages written for you</li><li>Your team sends them</li><li>Email support</li></ul></div>
+    <div class="plan"><h3>Essentials</h3><p class="who">Up to 50 workers</p><div class="price">£750<span> / month</span></div><p class="extra">then £12 per extra worker</p><ul><li>Weekly report</li><li>Chase messages written for you</li><li>Your team sends them</li><li>Review call every 3 months</li></ul></div>
+    <div class="plan pick"><span class="badge">Most agencies</span><h3>Managed</h3><p class="who">Up to 150 workers</p><div class="price">£1,500<span> / month</span></div><p class="extra">then £10 per extra worker</p><ul><li>Weekly report</li><li>We send approved emails and follow up</li><li>Monthly review call</li><li>Support within 1 working day</li></ul></div>
+    <div class="plan"><h3>Managed Plus</h3><p class="who">Up to 300 workers</p><div class="price">£2,500<span> / month</span></div><p class="extra">then £8 per extra worker</p><ul><li>Reports twice a week</li><li>Up to 3 branches</li><li>Monthly inspection summary</li><li>Same-day support</li></ul></div>
+    <div class="plan"><h3>Enterprise</h3><p class="who">300+ workers</p><div class="price">From £3,500<span> / month</span></div><p class="extra">priced around your headcount</p><ul><li>Set up around how you work</li><li>Unlimited branches</li><li>Rules for individual clients</li><li>Quarterly planning</li></ul></div>
   </div>
   <div class="pilot"><b>Not sure yet?</b> Try the Managed plan for 6 weeks for a fixed £750, with targets agreed before we start. If we miss them and the reason is on our side, we keep working at no extra cost or refund half the fee: your choice.</div>
 </div></section>
