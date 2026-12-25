@@ -8,9 +8,13 @@
 <meta name="theme-color" content="#0d0c11">
 <meta name="claude:search" content="A one-page business website for Axis Compliance, a compliance tracking service for UK care and education staffing agencies. It explains the problem, shows a sample compliance report, offers a free health check, lists four monthly plans and gives contact details. Clean white layout with deep blue and red accents, like a professional services landing page.">
 <meta name="description" content="Axis Compliance shows UK care and education staffing agencies which workers can legally work today, who drops out next, and chases the gaps. Free health check.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Literata;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/literata-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Literata;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/literata-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0c11);--ink:light-dark(#121019,#ecebf2);--mute:light-dark(#555163,#a7a3b5);--line:light-dark(#e7e4ef,#27242f);--soft:light-dark(#f6f4fc,#16141d);--blue:light-dark(#6e4bd4,#a173fa);--purple:#a173fa;--purple-deep:#6e4bd4;--red:light-dark(#c1121f,#f0777f);--amber:light-dark(#9a6614,#e2b25c);--green:light-dark(#2a6349,#7cc79e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -234,7 +238,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer><div class="wrap">
   <span>Axis Labs is the trading name of Samson Kehinde Omirefa, sole trader, Leicester, United Kingdom.</span>
-  <span>© 2026 Axis Labs</span>
+  <span><a href="privacy.html" style="color:inherit">Privacy</a> · © 2026 Axis Labs</span>
 </div></footer>
 
 </body>
