@@ -36,6 +36,19 @@ document.documentElement.setAttribute('data-theme',t)})();
     <li>A 20-minute call to walk you through it</li>
   </ol>
 </div></section>
+<section class="check" id="try-wrap"><div class="wrap" id="checker" hidden>
+  <span id="try"></span>
+  <h2>Check one of your workers now</h2>
+  <p class="intro">Pick a role, add a few dates and see if they can be placed today. We don't ask for a name, and nothing you enter leaves your browser.</p>
+  <div class="pair">
+    <form autocomplete="off" novalidate>
+      <div class="f"><label for="c-role">Their role</label><select id="c-role"><optgroup label="Care"><option value="hsc_care_worker" selected>Care worker</option><option value="hsc_senior_care_worker">Senior care worker</option><option value="hsc_support_worker">Support worker</option><option value="hsc_registered_nurse">Registered nurse</option><option value="hsc_ahp">Allied health professional</option></optgroup><optgroup label="Education"><option value="edu_teacher">Teacher</option><option value="edu_teaching_assistant">Teaching assistant</option><option value="edu_cover_supervisor">Cover supervisor</option><option value="edu_early_years">Early years worker</option></optgroup></select></div>
+      <div id="c-fields"></div>
+      <div class="go"><button class="btn" type="submit">Check this worker</button><button class="btn ghost" type="button" id="c-example">Try an example</button><button class="plain" type="button" id="c-clear">Clear</button></div>
+    </form>
+    <div><div class="board res" id="c-result" role="status"></div><p class="sample" id="c-note"></p></div>
+  </div>
+</div></section>
 <section><div class="wrap two">
   <div><h2>What to send</h2><ul>
     <li><b>A reference number</b> for each worker, so you can find them again</li>
@@ -56,5 +69,6 @@ document.documentElement.setAttribute('data-theme',t)})();
   <span><a href="privacy.html" style="color:inherit">Privacy</a> · © 2026 Axis Labs</span>
 </div></footer>
 <script src="site.js"></script>
+<script src="checker.js"></script>
 </body>
 </html>
