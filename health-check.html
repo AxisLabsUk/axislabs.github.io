@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free compliance health check · Axis Compliance</title>
-<meta name="description" content="Send your compliance spreadsheet with the names removed and see who cannot legally work today, within one working day. Free, no obligation.">
+<title>Free compliance check · Axis Compliance</title>
+<meta name="description" content="Find out which of your agency workers cannot be placed today and what runs out in the next 90 days. Free, no obligation.">
 <link rel="icon" type="image/png" href="logo.png">
 <meta name="theme-color" content="#0d0c11">
 <script>
@@ -12,29 +12,33 @@
 if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
 document.documentElement.setAttribute('data-theme',t)})();
 </script>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2dd3aa94">
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="./"><img src="logo.png" alt="AxisLabs logo"><span><span>Axis <b>Compliance</b></span><small>by AxisLabs</small></span></a>
-  <div class="links"><a href="how-it-works.html">How it works</a><a href="health-check.html" aria-current="page">Health check</a><a href="plans.html">Plans</a><a href="your-data.html">Your data</a></div>
+  <div class="links"><a href="how-it-works.html">How it works</a><a href="health-check.html" aria-current="page">Free check</a><a href="plans.html">Plans</a><a href="your-data.html">Your data</a></div>
   <button class="theme" type="button" id="theme" hidden></button>
-  <a class="btn" href="contact.html">Get in touch</a>
+  <a class="btn" href="contact.html">Contact us</a>
 </div></nav>
 
 <main>
-<section class="offer" id="check"><div class="wrap">
+<section class="offer" id="start"><div class="wrap">
   <div>
-    <h1>Start with a free health check.</h1>
-    <p>Send us your current compliance spreadsheet with the names column deleted. Within one working day you get your full report: who can't legally work today, what's expiring in the next 90 days, and what it's costing you. No obligation, no names needed.</p>
-    <a class="btn" href="contact.html">Book a health check</a>
+    <h1>Get a free compliance check.</h1>
+    <p>Find out which of your workers can't be placed today, what runs out in the next 90 days, and what it's costing you. No obligation.</p>
+    <div class="start">
+      <a class="btn" href="mailto:founder@axislabs.uk?subject=Free%20compliance%20check&amp;body=Hi%20Dami%2C%0D%0A%0D%0AI%27d%20like%20a%20free%20compliance%20check.%0D%0A%0D%0AAgency%20name%3A%20%0D%0ARoughly%20how%20many%20workers%20we%20have%3A%20%0D%0ABest%20number%20to%20call%20me%20on%20%28optional%29%3A%20%0D%0A%0D%0AThanks">Email us to start</a>
+      <p>This opens an email that's already written. Just fill in the gaps and send it.</p>
+      <p class="alt">Nothing opened? Use <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=founder%40axislabs.uk&amp;su=Free%20compliance%20check&amp;body=Hi%20Dami%2C%0D%0A%0D%0AI%27d%20like%20a%20free%20compliance%20check.%0D%0A%0D%0AAgency%20name%3A%20%0D%0ARoughly%20how%20many%20workers%20we%20have%3A%20%0D%0ABest%20number%20to%20call%20me%20on%20%28optional%29%3A%20%0D%0A%0D%0AThanks" target="_blank" rel="noopener noreferrer">Gmail</a> or <a href="https://outlook.office.com/mail/deeplink/compose?to=founder%40axislabs.uk&amp;subject=Free%20compliance%20check&amp;body=Hi%20Dami%2C%0D%0A%0D%0AI%27d%20like%20a%20free%20compliance%20check.%0D%0A%0D%0AAgency%20name%3A%20%0D%0ARoughly%20how%20many%20workers%20we%20have%3A%20%0D%0ABest%20number%20to%20call%20me%20on%20%28optional%29%3A%20%0D%0A%0D%0AThanks" target="_blank" rel="noopener noreferrer">Outlook</a>, or email <b>founder@axislabs.uk</b> <button type="button" class="copy" data-copy="founder@axislabs.uk" hidden>Copy address</button></p>
+    </div>
   </div>
-  <ol>
-    <li>Delete the names column from your spreadsheet</li>
-    <li>Email it to us with the subject "Health check"</li>
-    <li>Get your report within one working day</li>
-    <li>A 20-minute call to walk you through it</li>
-  </ol>
+  <div><h2>Four simple steps</h2><ol>
+    <li><b>Email us</b> your agency's name and roughly how many workers you have</li>
+    <li><b>Sign a short data agreement</b>, which we'll send you, so your workers' data is protected</li>
+    <li><b>Send your spreadsheet</b> with the names deleted</li>
+    <li><b>Get your report</b> within one working day, then a 20-minute call to walk you through it</li>
+  </ol></div>
 </div></section>
 <section class="check" id="try-wrap"><div class="wrap" id="checker" hidden>
   <span id="try"></span>
@@ -50,12 +54,12 @@ document.documentElement.setAttribute('data-theme',t)})();
   </div>
 </div></section>
 <section><div class="wrap two">
-  <div><h2>What to send</h2><ul>
+  <div><h2>What to put in the spreadsheet</h2><ul>
     <li><b>A reference number</b> for each worker, so you can find them again</li>
     <li><b>Their role</b>, such as care worker, nurse or teaching assistant</li>
     <li><b>The dates for each check</b>: when it was done and, if it has one, when it expires</li>
   </ul></div>
-  <div><h2>What not to send</h2><ul>
+  <div><h2>What to leave out</h2><ul>
     <li>Names, dates of birth or addresses</li>
     <li>DBS certificate numbers</li>
     <li>Scans or copies of documents</li>
@@ -68,7 +72,7 @@ document.documentElement.setAttribute('data-theme',t)})();
   <span>Axis Labs is the trading name of Samson Kehinde Omirefa, sole trader, Leicester, United Kingdom.</span>
   <span><a href="privacy.html" style="color:inherit">Privacy</a> · © 2026 Axis Labs</span>
 </div></footer>
-<script src="site.js"></script>
-<script src="checker.js"></script>
+<script src="site.js?v=a0aef2b2"></script>
+<script src="checker.js?v=df69ae0c"></script>
 </body>
 </html>

@@ -34,3 +34,7 @@ if(document.activeElement===input||+input.value)return;run=1;var t0=null;
 requestAnimationFrame(function step(t){if(!run)return;if(t0===null)t0=t;var p=(t-t0-900)/3600;
 var d=p<=0?0:p>=1?0:Math.round(90*Math.pow(Math.sin(Math.PI*p),1));input.value=d;draw(d);if(p<1)requestAnimationFrame(step);else run=0})},{threshold:.6});
 seen.observe(box.querySelector('.slide'))})();
+
+/* "Copy address" buttons */
+document.querySelectorAll('.copy').forEach(function(b){if(!navigator.clipboard)return;b.hidden=false;b.addEventListener('click',function(){
+navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy address'},2000)},function(){b.hidden=true})})});
