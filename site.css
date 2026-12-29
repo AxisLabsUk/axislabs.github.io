@@ -172,3 +172,31 @@ footer{border-top:1px solid var(--line)}
 .offer .start p{color:rgba(255,255,255,.92)}.offer .start .alt a,.offer .start .alt b{color:#fff}
 .offer h2{font-size:24px}.offer ol{padding-left:24px}.offer ol li{margin:12px 0;padding-left:4px}.offer{scroll-margin-top:60px}
 footer a{display:inline-block;padding:5px 0}
+
+/* version 2 */
+nav .btn{background:none;color:var(--blue);border:1.5px solid var(--blue);padding:9px 16px;min-height:44px}
+nav .btn:hover{background:var(--soft)}
+nav .links a{padding:10px 0}.theme{height:44px}
+.live .counts{padding-bottom:18px}.live .money{margin-bottom:18px}.dots{padding-bottom:20px}.slide{padding-bottom:18px}
+.desk{margin-top:30px}.deskin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.desk .who{list-style:none;margin:0;padding:0;border-right:1px solid var(--line)}
+.desk .who li+li{border-top:1px solid var(--line)}
+.desk .who button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:84px;padding:16px 18px;text-align:left;font:500 15px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer}
+.desk .who button:hover{background:var(--soft)}.desk .who button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--blue)}
+.desk .who button:focus-visible{outline:2px solid var(--blue);outline-offset:-5px}
+.desk .who small{display:block;margin-top:3px;font-weight:400;font-size:13.5px;color:var(--mute)}
+.desk .who .tag{font-style:normal;white-space:nowrap;flex:none}
+.desk .who .sent small::after{content:" · message sent";color:var(--ink);font-weight:600}
+.letter{padding:22px 26px 24px;display:flex;flex-direction:column;min-height:430px}
+.subj{margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}.subj small{display:block;font-size:13px;color:var(--mute)}.subj b{font:600 20px/1.25 Literata,Georgia,serif}
+.words{font-size:15px;line-height:1.6}.words p{margin:0 0 12px;max-width:38em}.words .todo{font-weight:600}
+.sign{margin-top:auto;padding-top:12px;min-height:62px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}.sign .btn{font:600 16px/1.6 Inter,system-ui,sans-serif;border:0;cursor:pointer}
+.sign button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hint2{font-size:14px;color:var(--mute)}.done{color:var(--green);font-weight:600;font-size:16px}
+.deskin{grid-template-rows:auto 1fr}.letter{grid-column:2;grid-row:1/3}.log{border-right:1px solid var(--line);border-top:1px solid var(--line);padding:16px 18px;font-size:13.5px;color:var(--mute)}.log[hidden]{display:none}.log b{color:var(--ink);font-size:14px}.log p{margin:4px 0 0}
+.l2{display:block}.hero small,.lead,.intro{text-wrap:pretty}.sign .plain{margin-left:auto}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 56px}.why h2{margin:0}.why p{margin:0 0 16px;color:var(--mute);font-size:18px}.why p:last-child{margin:0}.why b{color:var(--ink)}
+.next p a{color:inherit}
+@media(max-width:860px){.deskin,.why{grid-template-columns:1fr}.desk .who{border-right:0;border-bottom:1px solid var(--line)}.desk .who button{min-height:72px;padding:13px 16px}.deskin{grid-template-rows:none}.letter{grid-column:auto;grid-row:auto;padding:18px 18px 20px;min-height:0}.log{border-right:0}.why p{font-size:16.5px}}
+@media(max-width:700px){.theme{width:44px}nav .btn{padding:9px 11px}}
+@media(max-width:380px){.theme{width:40px}nav .btn{padding:8px 9px}}@media(max-width:345px){.theme{width:36px;height:44px}.logo small{display:none}}

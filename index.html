@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Axis Compliance · by AxisLabs</title>
-<meta name="description" content="Axis Compliance shows UK care and education staffing agencies which workers can legally work today, who drops out next, and chases the gaps. Free health check.">
+<meta name="description" content="Axis Compliance shows UK care and education staffing agencies which workers can be placed today and what runs out next, then chases the missing paperwork. Free compliance check.">
 <link rel="icon" type="image/png" href="logo.png">
 <meta name="theme-color" content="#0d0c11">
 <script>
@@ -12,7 +12,7 @@
 if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
 document.documentElement.setAttribute('data-theme',t)})();
 </script>
-<link rel="stylesheet" href="site.css?v=2dd3aa94">
+<link rel="stylesheet" href="site.css?v=7c5b65d3">
 </head>
 <body>
 <nav><div class="wrap">
@@ -25,8 +25,8 @@ document.documentElement.setAttribute('data-theme',t)})();
 <main>
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <h1>Know which of your workers can legally work today.</h1>
-    <p class="lead">For UK care and education staffing agencies. You send us your worker spreadsheet. We tell you who can't work and what's about to run out, then chase the missing paperwork for you.</p>
+    <h1>Know who you can place today. <span class="l2">We'll chase the rest.</span></h1>
+    <p class="lead">For UK care and education staffing agencies. Send us your worker spreadsheet. We show you who can't be placed and what runs out next, then chase the missing paperwork for you.</p>
     <div class="cta"><a class="btn" href="health-check.html">Get a free compliance check</a><a class="btn ghost" href="sample-report.html">See a sample report</a></div>
     <small>Covers DBS, right to work, training and registrations. No new software for your team.</small>
   </div>
@@ -34,7 +34,7 @@ document.documentElement.setAttribute('data-theme',t)})();
     <div class="board live" id="live" data-days="0,0;0,0;0,0;0,0;0,10;0,18;0,22;0,34;8,37;0,42;0,49;5,51;0,56;4,65;10,71;33,79;56,85;44,-1;58,-1;80,-1;82,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1;-1,-1">
       <div class="top"><b>Weekly compliance report</b><span>Sample agency · 48 active workers</span></div>
       <div class="counts">
-        <div class="count s"><b>4</b>Cannot work</div>
+        <div class="count s"><b>4</b>Can't be placed</div>
         <div class="count w"><b>7</b>Needs attention</div>
         <div class="count c"><b>37</b>Clear to place</div>
       </div>
@@ -44,38 +44,45 @@ document.documentElement.setAttribute('data-theme',t)})();
         <input type="range" id="day" min="0" max="90" value="0" step="1">
         <div class="ticks" aria-hidden="true"><span>Today</span><span>30 days</span><span>60 days</span><span>90 days</span></div>
       </div>
-      <p class="money"><b>Today, 4 workers can't work.</b> <span>Up to £280 a day in placements you can't fill.</span></p>
-      <ul class="rows">
-        <li data-doc="Safeguarding adults training" data-end="-21">Care worker · ref 1042<small>Safeguarding adults training expired 21 days ago</small><span class="tag s">Can't work</span></li>
-        <li data-doc="Mandatory training" data-end="21">Registered nurse · ref 1043<small>Mandatory training runs out in 21 days</small><span class="tag w">Expiring</span></li>
-        <li data-doc="Safeguarding adults training" data-end="64" data-warn="60">Senior carer · ref 1044<small>Every check complete and in date</small><span class="tag c">Clear</span></li>
-      </ul>
-      <div class="yours"><span>Now try one of yours.</span><a class="btn" href="health-check.html#try">Check a worker</a></div>
+      <p class="money"><b>Today, 4 workers can't be placed.</b> <span>Up to £280 a day in placements you can't fill.</span></p>
+      <div class="yours"><span>Now try one of yours.</span><a class="btn ghost" href="health-check.html#try">Check a worker</a></div>
     </div>
     <p class="sample">Made-up workers, checked with our real rules. Assumes £70 a day per placement. <a href="sample-report.html">Open a full report for a smaller sample agency</a></p>
   </div>
 </div></header>
-<section id="problem"><div class="wrap">
-  <h2>Compliance slips when it lives in a spreadsheet.</h2>
-  <p style="color:var(--mute);max-width:44em">Visas expire, training needs refreshing, and every client wants DBS checks redone on its own schedule. When something slips, a worker either sits idle or gets sent out when they shouldn't be.</p>
-  <div class="grid3">
-    <div><span class="big">£45,000</span><p>The maximum fine per worker for employing someone without the right to work, for a first breach.</p></div>
-    <div><span class="big">Every week</span><p>Training, visas and checks run out on different dates for every worker. Missing one means a lost shift or a failed audit.</p></div>
-    <div><span class="big">Hours</span><p>Of someone's week spent chasing workers for certificates, by email, text and phone.</p></div>
+<section id="chasing"><div class="wrap">
+  <h2>We write the message. You say yes.</h2>
+  <p class="intro">We draft a clear, polite message to each worker with something to fix. Nothing goes out until the person you name approves it.</p>
+  <div class="desk board" id="desk">
+    <div class="top"><b>Messages to approve</b><span id="d-left">Showing 3 of 48 workers</span></div>
+    <div class="deskin">
+      <ul class="who">
+        <li><button type="button" data-w="1042" aria-pressed="true"><span>Care worker · ref 1042<small>Safeguarding training ran out 21 days ago</small></span><i class="tag s">Can't be placed</i></button></li>
+        <li><button type="button" data-w="1043" aria-pressed="false"><span>Registered nurse · ref 1043<small>Mandatory training runs out in 21 days</small></span><i class="tag w">Needs attention</i></button></li>
+        <li><button type="button" data-w="1044" aria-pressed="false"><span>Senior carer · ref 1044<small>Every check complete and in date</small></span><i class="tag c">Clear to place</i></button></li>
+      </ul>
+      <div class="letter" id="letter">
+        <p class="subj"><small>Email to care worker, ref 1042</small><b>Action needed before your next shift</b></p>
+        <div class="words"><p>Hi there,</p><p>We can't book you for shifts at the moment because some of your compliance paperwork needs updating. Once it's sorted we can get you back to work straight away.</p><p class="todo">Your safeguarding adults training has run out. Please complete your safeguarding adults refresher and send us the certificate.</p><p>Just reply to this email if you have any questions or need help.</p><p>Thanks,<br>The compliance team<br>Sample agency</p></div>
+        <div class="sign"></div>
+      </div>
+      <div class="log" id="log" role="status" hidden><b>On record</b><p>Nothing approved yet.</p></div>
+    </div>
   </div>
+  <p class="sample">Made-up workers and a demo: nothing is really sent. We send approved emails on Managed plans and above. On smaller plans, your team sends them.</p>
 </div></section>
-<section><div class="wrap"><div class="cards">
-  <a class="card" href="how-it-works.html"><h3>How it works</h3><p>Four steps, from your spreadsheet to a weekly report.</p><span>See the steps</span></a>
-  <a class="card" href="health-check.html"><h3>Free compliance check</h3><p>Find out who can't legally work today. No names needed.</p><span>Get yours</span></a>
-  <a class="card" href="plans.html"><h3>Plans</h3><p>From £299 a month, priced around how many workers you have.</p><span>Compare plans</span></a>
-  <a class="card" href="your-data.html"><h3>Your data</h3><p>What we hold, what we never hold, and how it's kept safe.</p><span>Read more</span></a>
-</div></div></section>
+<section id="problem"><div class="wrap why">
+  <h2>Compliance slips when it lives in a spreadsheet.</h2>
+  <div><p>Visas expire, training needs refreshing, and every client wants DBS checks redone on its own schedule. When something slips, a worker either sits idle or gets sent out when they shouldn't be.</p>
+  <p>If it's a right to work check, the fine is up to <b>£45,000 per worker</b> for a first breach.</p></div>
+</div></section>
+<section class="next"><div class="wrap"><div><h2>See your own numbers, free.</h2><p>Your report within one working day of getting your spreadsheet. After that, plans start at <a href="plans.html">£299 a month</a>.</p></div><div class="cta"><a class="btn" href="health-check.html">Get a free compliance check</a></div></div></section>
 </main>
 
 <footer><div class="wrap">
   <span>Axis Labs is the trading name of Samson Kehinde Omirefa, sole trader, Leicester, United Kingdom.</span>
   <span><a href="privacy.html" style="color:inherit">Privacy</a> · © 2026 Axis Labs</span>
 </div></footer>
-<script src="site.js?v=a0aef2b2"></script>
+<script src="site.js?v=cb8cadd2"></script>
 </body>
 </html>
