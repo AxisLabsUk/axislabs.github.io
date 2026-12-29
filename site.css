@@ -200,3 +200,7 @@ nav .links a{padding:10px 0}.theme{height:44px}
 @media(max-width:860px){.deskin,.why{grid-template-columns:1fr}.desk .who{border-right:0;border-bottom:1px solid var(--line)}.desk .who button{min-height:72px;padding:13px 16px}.deskin{grid-template-rows:none}.letter{grid-column:auto;grid-row:auto;padding:18px 18px 20px;min-height:0}.log{border-right:0}.why p{font-size:16.5px}}
 @media(max-width:700px){.theme{width:44px}nav .btn{padding:9px 11px}}
 @media(max-width:380px){.theme{width:40px}nav .btn{padding:8px 9px}}@media(max-width:345px){.theme{width:36px;height:44px}.logo small{display:none}}
+
+/* tiles: the card shadow from apple.com/store (2px 4px 12px, black at 8%). Dark mode adds a lighter fill, because a black shadow can't be seen on a near-black page. */
+.step,.plan,.pilot{box-shadow:2px 4px 12px rgba(0,0,0,.08)}
+.step,.pilot{background:light-dark(#f6f4fc,#1c1a25)}.plan{background:light-dark(#fff,#1c1a25)}
