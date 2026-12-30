@@ -26,7 +26,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 [hidden],.is-out{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{overflow-anchor:none;scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -434,7 +434,11 @@ footer b{color:var(--ink);font-weight:600}
   if (slider) {
     slider.value = 0; slider.addEventListener("input", draw);
     $("#back").addEventListener("click", function () { slider.value = 0; draw(); slider.focus(); });
-    if (slider2) slider2.addEventListener("input", function () { slider.value = slider2.value; draw(); });
+    /* the list above this slider changes length as you drag, so hold the page still under your finger */
+    if (slider2) slider2.addEventListener("input", function () {
+      var y = slider2.getBoundingClientRect().top; slider.value = slider2.value; draw();
+      var moved = slider2.getBoundingClientRect().top - y; if (moved) window.scrollTo({ top: window.scrollY + moved, behavior: "instant" });
+    });
     /* paper shows today, whatever the slider was left on */
     window.addEventListener("beforeprint", function () { slider.value = 0; draw(); if ($("#clear") && !$("#clear").hidden) $("#clear").click(); });
     draw();
